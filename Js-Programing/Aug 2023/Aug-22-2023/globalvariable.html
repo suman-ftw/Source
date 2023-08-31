@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global variable with window object</title>
+</head>
+<body>
+    <script>
+        function abc() {
+            var y = "This is a variable";
+            window.x = "This is a variable"         //makes a variable global variable
+            document.write(window.x);
+        }
+        abc();
+        document.write("<br>");
+        document.write(x)
+        document.write("<br>");
+        fun();
+        document.write("<br>");
+        document.write(window.y);
+        function fun() {
+            document.write(x);
+        }
+    </script>
+</body>
+</html>

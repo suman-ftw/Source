@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+/* Css Reset */
+*{
+    margin: 0;
+    padding: 0;
+}
+body,html{
+    height: 100%;
+    width: 100%;
+    font-size: 20px;
+    font-family: 'Lato', sans-serif;
+    line-height: 1.8em;
+    font-weight: 300;
+    color: #666;
+}
+.pimg1{
+    background-image: url(images/image1.png);
+    min-height: 100%;
+    
+}
+.pimg2{
+    background-image: url(images/image2.png);
+    min-height: 70vh;
+}
+.pimg3{
+    background-image: url(images/image3.png);
+    min-height: 70vh;
+}
+.pimg1, .pimg2, .pimg3{
+    position: relative;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.ptext{
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 50%;
+    color: black;
+    font-size: 27px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+}
+.textBg{
+    background-color: #313534;
+    color: white;
+    padding: 20px;
+}
+.section{
+    padding: 50px 80px;
+    text-align: center;
+}
+.section-light{
+    background-color: #f4f4f4;
+    color: #666;
+    
+}
+.section-dark{
+    background-color: #282828;
+    color: #ddd;
+}

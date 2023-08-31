@@ -1,0 +1,36 @@
+
+div h1
+{
+    color: red;
+}
+.container
+{
+    border: 2px solid red;
+    background-color: blueviolet;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+.container .box{
+    padding: 20px;
+    margin: 20px;
+    width: 200px;
+    height: 200px;
+}
+#id-1
+{
+    border: 2px solid white;
+    background-color: red;
+}
+#id-2{
+    border: 2px solid white;  
+    background-color: blue;
+}
+#id-3{
+    border: 2px solid white;
+    background-color:darkgoldenrod
+}
+#id-4{
+    border: 2px solid white; 
+    background-color: aqua;
+}

@@ -1,0 +1,328 @@
+/* HTML reset */
+*{
+    margin: 0;
+    padding: 0;
+}
+html,body{
+    box-sizing: border-box;
+    font-family:'Roboto', sans-serif;
+}
+
+/* utility classes */
+button{
+    padding: 15px 20px;
+    border: none;
+    font-size: 1.5rem;
+    transition: 0.5s ease-in-out;
+    font-weight: 500;
+}
+button:hover{
+    opacity: 70%;
+    transition: 0.5s ease-in-out;
+}
+/* Nav section */
+
+nav{
+    box-shadow: 5px 5px 5px rgba(1, 1, 1, 0.075);
+    position: sticky;
+    top: 0;
+    margin-bottom: 30px;    
+    background-color: white;
+    padding: 0px 15px;
+    z-index: 40;
+}
+.navigation{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* border: 2px solid rgb(0, 26, 255); */
+}
+.container{
+    max-width: 1600px;
+    margin: 0px auto;
+}
+
+.navigation #iconbar{
+    font-size: 25px;
+}
+
+/* Home section */
+.home_image img{
+    height: 70vh;
+    align-self: flex-start;
+    transition: 0.3s ease-in-out;
+}
+.home_image img:hover{
+    scale: 1.02;
+    transition: 0.3s ease-in-out;
+}
+#home{
+    display: flex;
+    gap: 150px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 85px;
+}
+.home_content{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.tag{
+    background-color: rgba(13, 145, 13, 0.897);
+    padding: 5px 8px;
+    color: white;
+    font-size: 1.8rem;
+    align-self: flex-start;
+}
+.home_content h1{
+    font-size: 6.5rem;
+    line-height: 1.2;
+    font-weight: 400;
+}
+.home_content p{
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+.home_content .explore_btn{
+    align-self: flex-start;
+    background-color: #ffc066;   
+    color: white;
+}
+
+/* Features Section */
+#features{
+    margin-top: 140px;
+    display: flex;
+    gap: 40px;
+    margin-bottom: 70px;
+}
+.feature{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    transition: 0.3'ns ease-in-out;
+}
+.feature:hover{
+    transition: 0.3s ease-in-out;
+    box-shadow: 5px 5px 5px rgba(1, 1, 1, 0.07);
+}
+.feature h2{
+    font-size: 1.8rem;
+}
+.feature p{
+    font-size: 1.4rem;
+}
+.feature .feature_heading_desc{
+    display: flex;
+    flex-direction: column;
+}
+
+/* Dividor or horizontal rule */
+.dividor{
+    border: 1px solid grey;
+    margin: 70px 0px;
+    transition: 0.5s ease-in;
+    border-radius: 20px;
+}
+.dividor:hover{
+    opacity: 20%;
+    transition: 0.5s ease-in;
+}
+/* Menu*/
+.menu{
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    align-items: center;
+}
+
+.menu .tag{
+    align-self: center
+}
+.menu h2{
+    font-size: 2.5rem;
+    font-weight: 900;
+}
+/* Grid  */
+.grid{
+    display: grid;
+    gap: 20px;
+    grid-template-areas: 
+    "I1 I1 I2 I3"
+    "I1 I1 I2 I7"
+    "I4 I5 I6 I7";
+
+    margin-bottom: 20px;
+}
+.item1{
+    grid-area: I1;
+}
+.item2{
+    grid-area: I2;
+}
+.item3{
+    grid-area: I3;
+}
+.item4{
+    grid-area: I4;
+}
+.item5{
+    grid-area: I5;
+}
+.item6{
+    grid-area: I6;
+}
+.item7{
+    grid-area: I7;
+}
+
+/* All grid image design */
+.grid_images{
+    border-radius: 20px;
+    transition: 0.3s ease-in-out;
+}
+.grid_images:hover{
+    scale: 1.04;
+    transition: 0.3s ease-in-out;
+}
+
+/* Footer */
+footer{
+    background-color: #fff0db;
+}
+
+/* Footer container */
+.footer_container{
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+.footer_container h2{
+    margin-bottom: 20px;
+    color: grey;
+}
+
+/* link list */
+.link_list ul{
+    list-style: none;
+}
+.link_list ul li{
+    margin: 5px 0px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.5s ease-in;
+}
+.link_list ul li:hover{
+    opacity: 50%;
+    scale: 1.01;
+    transition: 0.1s ease-in-out;
+}
+
+/* news_letter */
+.news_letter input{
+    padding: 5px 10px;
+    margin-bottom: 20px;
+}
+
+
+/* icon_container */
+.icon_container{
+    display: flex;
+    justify-content: space-around;
+    
+}
+.icon_container i{
+    font-size: 25px;
+}
+/* Colorizing icons */
+#github{
+    opacity: 70%;
+    color: #171515;
+}
+#github:hover{
+    color: #5a5252;
+}
+#facebook{
+    opacity: 70%;
+    color: #3b5998;
+}
+#facebook:hover{
+    color: #5d7cc0;
+}
+#twitter{
+    opacity: 70%;
+    color: #00acee;
+}
+#twitter:hover{
+    color: #43c4f7;
+}
+#youtube{
+    opacity: 70%;
+    color: #c4302b;
+}
+#youtube:hover{
+    color: #e4504a;
+}
+
+/* Media query at 768px */
+
+@media (max-width: 768px) {
+    /* home section */
+    #home{
+        flex-direction: column;
+        gap: 50px;
+        margin-top: 10px;
+    }
+    .home_image{
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+    .home_image img{
+        width: 100%;
+        height: 80%;
+    }
+    .home_content{
+        gap: 10px;
+        padding: 10px;
+    }
+    .home_content h1{
+        font-size: 3rem;
+    }
+    .home_content p{
+        font-size: 1.3rem;
+    }
+
+    /* Feature section */
+    #features{
+        flex-direction: column;
+        margin-top: 80px;
+    }
+    .feature{
+        margin: 0px 20px;
+        padding: 15px;
+    }
+    .feature h2{
+        font-size: 1.3rem;
+    }
+    .feature p{
+        font-size: 1rem;
+    }
+    .grid img{
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+    }
+    .grid{
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .footer_container{
+        flex-direction: column;
+    }
+
+}

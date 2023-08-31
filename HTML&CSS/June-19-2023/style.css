@@ -1,0 +1,74 @@
+body {
+    font-family: 'Josefin Sans', sans-serif;
+    background-color: rgb(208, 230, 173);
+}
+/* Navbar */
+.navpannel {
+    background-color: #343434;
+    border-radius: 50px;
+}
+
+.navpannel ul {
+    overflow: auto;
+}
+
+.navpannel li {
+    float: left;
+    list-style: none;
+    margin: 20px 40px;
+}
+/* Anchor tag */
+.navpannel li a {
+    text-decoration: none;
+    padding: 5px 5px;
+    color: aqua;
+}
+/* when you hover on navpannel */
+.navpannel li :hover {
+    border-radius: 10px;
+    background-color: white;
+    text-decoration: underline;
+    color: rgb(0, 0, 0);
+}
+
+/* This is my container that holds all the items */
+.container {
+    margin: auto;
+    border: 2px solid rebeccapurple;
+    width: 50%;
+    margin-top: 150px;
+    background-color: rgb(221, 247, 244);
+    padding-bottom: 20px;
+}
+
+/* #fruitdesc
+{
+    background-color: black;
+    color: #93ffdd;
+    border: 3px solid red;
+    border-top-left-radius: 10px;
+} */
+
+h3 {
+    color: salmon;
+    padding-left: 20px;
+}
+
+.items {
+    border: 3px solid black;
+    margin: auto;
+    border-radius: 25px;
+    width: 96%;
+}
+
+#fruitdesc {
+    padding-left: 20%;
+}
+
+#chocolatedesc {
+    padding-left: 20%;
+}
+
+#candydesc {
+    padding-left: 20%;
+}

@@ -1,0 +1,30 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body,html{
+    height: 100%;
+    width: 100%;
+}
+.container {
+    max-width: 1500px;
+    margin: auto;
+}
+.logo img{
+    height: 50px;
+    padding: 10px;
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+ul{
+    display: flex;
+    list-style: none;
+    flex-direction: row;
+    gap: 50px;
+}
+ul li a{
+    text-decoration: none;
+}
