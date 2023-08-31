@@ -1,0 +1,10 @@
+h1{
+    position: absolute;
+    align-items: center;
+    align-content: center;
+    background-color: blue;
+    color: red;
+    display: inline-block;
+    text-align: center;
+    margin-left: 20px;
+}

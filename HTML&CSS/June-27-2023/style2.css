@@ -1,0 +1,165 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: black;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    color: white;
+    font-size: 18px;
+}
+
+nav li {
+
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin: 0;
+}
+
+a {
+    color: white;
+    /* text-shadow: -4px -3px 20px white; */
+
+}
+
+header ::after {
+    background: url(5.jpg) no-repeat center center/cover;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 4%;
+    list-style: none;
+}
+
+.container {
+    margin-top: 200px;
+    text-align: center;
+    color: white;
+}
+
+.container h2 {
+    font-size: 45px;
+    /* animation: barsflow;
+    animation-duration: 5s;
+    animation-iteration-count: infinite; */
+
+}
+
+.container p {
+    font-size: 15px;
+}
+
+.rightnavelement {
+    justify-content: end;
+    width: 40%;
+    margin: 0;
+}
+
+.leftelement {
+    margin: 0;
+}
+
+/* Design bras below h1 */
+.bars {
+    background-color: white;
+    overflow: auto;
+    width: 48%;
+    padding: 5px;
+    border-radius: 2px;
+    text-align: center;
+    opacity: 70%;
+
+    animation: barsflow;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+
+}
+
+#bar1 {
+    float: left;
+
+}
+
+#bar2 {
+    float: right;
+}
+
+/* Global variable declaration for shadow of animation*/
+:root {
+    --first_shadow: 3px 3px 7px rgb(24 4 28);
+    --second_shadow: 3px 3px 7px rgb(219, 236, 118);
+
+}
+
+/* bars overflow animation declaration */
+@keyframes barsflow {
+    100% {
+        width: 49%;
+        background-color: hotpink;
+        color: white;
+        text-shadow: var(--first_shadow)
+            /* applied variable to access*/
+    }
+
+    80% {
+        width: 40%;
+        background-color: rgb(253, 118, 186);
+        text-shadow: var(--first_shadow)
+    }
+
+    60% {
+        width: 30%;
+        background-color: rgb(243, 144, 193);
+        color: rgb(243, 144, 193);
+        text-shadow: none;
+    }
+
+    40% {
+        width: 20%;
+        color: rgb(252, 191, 221);;
+        background-color: rgb(252, 191, 221);
+        text-shadow: none;
+    }
+
+    20% {
+        color: darkred;
+        width: 15%;
+        background-color: rgb(255, 255, 255);
+        text-shadow: var(--second_shadow);
+    }
+    
+    0% {
+        width: 10%;
+        color: darkred;
+        background-color: rgb(255, 255, 255);
+        text-shadow: var(--second_shadow)
+    }
+}
+
+/* Making transition */
+.navbar a:hover {
+    color: rgb(228, 80, 80);
+}
+.navbar:hover{
+    /* border: 2px solid white; */
+    /* transform: scale(1.1); */
+    color: none;
+    background-color: none;
+    text-decoration: none;
+    /* opacity: 20%; */
+}
+.hrr{
+    display: none;
+}
+#id-4{
+    padding-left: 120vh;
+}

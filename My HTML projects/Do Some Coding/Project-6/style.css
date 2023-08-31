@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+/*Css reset*/
+*{
+    margin: 0;
+    padding: 0;
+}
+:root{
+    --purple500: #281154;
+    --purple300: #270082;
+    --purple600: #1b0058;
+    --red600: #dc0000;
+    --body: #f9f6ff;   
+}
+html,body{
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    line-height: 1.4;
+    scroll-behavior: smooth;
+}
+header{
+    background-color: var(--purple300);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: -1px 5px 5px rgb(1, 1, 1,0.5);
+}
+/* Utility class */
+button{
+    padding: 10px 20px;
+    border: none;
+    transition: 0.2s ease-in-out;
+    font-size: 1.2rem;
+}
+button:hover{
+    transition: 0.2s ease-in-out;
+    opacity: 80%;
+}
+/* Nav Section */
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+.container{
+    max-width: 1500px;
+    margin: 0 auto;
+}
+.container li{
+    list-style: none;
+    font-size: 1.1rem;
+    font-weight: 400;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s ease-in;
+}
+.container a{
+    text-decoration: none;
+    color: white;
+}
+.logo{
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+}
+nav ul{
+    display: flex;
+    gap: 60px;
+}
+nav ul li:hover{
+    border-bottom: 2px solid white;
+    transition: 0.2s ease-in;
+}
+/* Home section */
+.home-section{
+    background: url(images/hero_image.png) no-repeat center center/cover;
+    height: 100vh;
+    z-index: -1;
+    color: white;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+.home-section .container{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-size: large;
+}
+.home-section h1{
+    font-size: 120px;
+}
+.home-section h3{
+    font-size: 32px;
+}
+/* Music section */
+.music-section{
+    background-color: var(--purple500);
+    padding-top: 80px;
+    font-size: 1.5rem;
+}
+.music-section h2{
+    margin-top: 20px;
+}
+.music-section .container{
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+.ipad-iphone-img{
+    position: relative;
+    top: 400px;
+    margin-top: -400px;
+}
+
+/* Button styling */
+.primary-btn{
+    background-color: var(--red600);
+    color: white;
+}
+.secondary-btn{
+    background-color: var(--purple300);
+    color: white;
+}
+/* About music section */
+.about-music{
+    padding-top: 500px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 70px;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+}
+.about-music h4{
+    font-weight: 400;
+}
+
+/* Video section */
+.video-section{
+    background:url(images/video.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    min-height: 800px;
+}
+.video-section .container{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-size: 1.5rem;
+    margin-top: -400px;
+}
+/* Gift section */
+.gift-section{
+    display: flex;
+    justify-content: center;
+    margin: 100px 0;
+    gap: 50px;
+}
+.gift-content{
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Footer upper-section */
+.footer-upper{
+    background: var(--purple600);
+    padding: 60px;
+}
+.footer-upper .container{
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    
+}
+.footer-upper h4{
+    font-size: larger;
+    padding: 5px;
+    border-bottom: 2px solid white;
+    margin-bottom: 10px;
+}
+.footer-links li{
+    font-size: medium;
+}
+.footer-links ul{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Footer lower-section */
+.footer-lower{
+    background-color: var(--purple300);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    color: white;
+    font-size: large;
+}

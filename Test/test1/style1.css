@@ -1,0 +1,44 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+html,body{
+    box-sizing: border-box;
+}
+.grid{
+    display: grid;
+    gap: 20px;
+
+}
+.div_item{
+    background-color: #ff3232;
+    color: #03af0e;
+    color: white;
+    grid-template-areas: 
+    "I1 I1 I2 I3"
+    "I1 I1 I2 I7"
+    "I4 I5 I6 I7";
+}
+
+#item1{
+    grid-area: I1;
+}
+#item2{
+    grid-area: I2;
+}
+#item3{
+    grid-area: I3;
+}
+#item4{
+    grid-area: I4;
+}
+#item5{
+    grid-area: I5;
+}
+#item6{
+    grid-area: I6;
+}
+#item7{
+    grid-area: I7;
+}

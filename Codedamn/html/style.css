@@ -1,0 +1,21 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body,html{
+    height: 100%;
+    width: 100%;
+}
+form{
+    display: flex;
+    background: rgb(191, 225, 236);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    
+}
+input{
+    margin-top: 5px;
+    width: 300px;
+}
+

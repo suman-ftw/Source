@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+nav .navcontainer {
+    display: flex;
+    flex-wrap: wrap;
+    width: 34%;
+    justify-content: space-between;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding-left: 30px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    margin-top: 20px;
+}
+
+nav ::after {
+    background: url(6.jpg) no-repeat center center/cover;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 6%;
+}
+.navele {
+    border: 1px solid white;
+    padding: 12px;
+    border-radius: 10px;
+    transition: ();  /*transition*/
+    transition-duration: 1s;
+}
+
+#nav1 {
+    animation: navborder;
+    animation-duration: .8s;
+    animation-iteration-count: infinite;
+}
+
+#nav2 {
+    animation: navborder;
+    animation-duration: .8s;
+    animation-iteration-count: infinite;
+
+}
+
+#nav3 {
+    animation: navborder;
+    animation-duration: .8s;
+    animation-iteration-count: infinite;
+}
+
+#nav4 {
+    animation: navborder;
+    animation-duration: .8s;
+    animation-iteration-count: infinite;
+}
+
+#nav5 {
+    animation: navborder;
+    animation-duration: .8s;
+    animation-iteration-count: infinite;
+}
+
+#nav6 {
+    animation: navborder;
+    animation-duration: .8s;
+    animation-iteration-count: infinite;
+    animation-delay: 15s;
+}
+
+/* definining animation of navbar border */
+@keyframes navborder {
+    0% {
+        border-left: 1px solid red;
+        border-radius: 20px;
+        padding: 10px;
+    }
+
+    33% {
+        border-top: 1px solid rgb(245, 87, 87);
+        border-radius: 20px;
+        padding: 10px;
+    }
+
+    66% {
+        border-radius: 20px;
+        border-right: 1px solid red;
+        padding: 10px;
+    }
+
+    100% {
+        border-radius: 20px;
+        border-bottom: 1px solid rgb(245, 87, 87);
+        padding: 10px
+    }
+}
+
+/* hover function of navbar elements */
+
+nav ul :hover {
+    background-color: rgb(223, 74, 63);
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+}
+
+@media (max-width: 1200px) {
+    .navcontainer {
+        flex-direction: column;
+
+        #nav1 {
+            margin: 5px;
+            padding: 10px;
+            width: 70%;
+        }
+        
+        #nav2 {
+            margin: 5px;
+            padding: 10px;
+            width: 70%;
+        }
+        
+        #nav3 {
+            margin: 5px;
+            padding: 10px;
+            width: 70%;
+        }
+        
+        #nav4 {
+            margin: 5px;
+            padding: 10px;
+            width: 70%;
+        }
+        
+        #nav5 {
+            margin: 5px;
+            padding: 10px;
+            width: 70%;
+        }
+    }
+}
+/* hiding hr when width hits 1200px */
+@media (max-width: 1200px){
+    .line{
+        display: none;
+    }
+}
+
+/* hr that is below navbar */
+hr{
+    width: 37%;
+    margin-left: 1px;
+    margin-top: 15px;
+    background-color: rgb(255, 7, 7);
+    margin-bottom: 0px;
+    margin-right: 0px;
+    display: inline-block;
+    border: none;
+}
+
+.active{
+    text-decoration: underline;
+    border:2px solid white;
+}
