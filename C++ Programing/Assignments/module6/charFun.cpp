@@ -14,5 +14,6 @@ int main()
     // cout << "\n toupper()   :" << toupper('a');
     // return 0;
 
-
-}
+    bool rick = false;
+    cout << rick;
+}   
