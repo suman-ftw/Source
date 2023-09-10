@@ -6,6 +6,6 @@ int main()
 
     string me = "Rick";
 
-    cout << you;
+    // cout << you;
     return 0;
 }
