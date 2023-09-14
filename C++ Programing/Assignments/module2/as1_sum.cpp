@@ -18,5 +18,5 @@ int main()
          << "The sum of your numbers is: " << a + b;
 
     cout << endl
-         << "The value of const is: " << c;         //#red only varible means constant no rights to change anything in the varible:
+         << "The value of const is: " << c;         //#read only varible means constant no rights to change anything in the varible:
 }
