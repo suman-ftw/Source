@@ -1,3 +1,5 @@
+//# Normal demonstration of 1d and 2d array
+
 #include <iostream>
 using namespace std;
 
@@ -8,7 +10,7 @@ int main()
 {
     _2D_array();
 }
-
+//@ 1d Array function
 void _1D_array()
 {
     int arr[10];
@@ -27,6 +29,7 @@ void _1D_array()
         cout << arr[i] << endl;
     }
 }
+//@ 2d Array function
 void _2D_array()
 {
     int arr[2][3];

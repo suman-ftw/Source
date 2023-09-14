@@ -34,4 +34,5 @@ void name_Add_print(){
 int main()
 {
     name_Add_print();
+    eleprint();
 }
