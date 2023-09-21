@@ -1,10 +1,15 @@
 #include <iostream>
+#include <ctype.h>
 using namespace std;
 
 int main()
 {
-    // cout << "\n isalnum()   :" << isalnum('1');
-    // cout << "\n isalpha()   :" << isalpha('a');
+    cout << " isalnum()   :" << isalnum(1000);
+    //* For small hand alphabet retuns 2 For big hand alphabets retuns 1 
+    //* For numbercharcters retuns 4 for number retuns 0
+    cout << "\n isalpha()   :" << isalpha('3');
+    //* For small hand alphabet retuns 2 For big hand alphabets retuns 1
+    //* For numbercharcters retuns 0 also for number retuns 0  
     // cout << "\n isdigit()   :" << isdigit('1');
     // cout << "\n islower()   :" << islower('w');
     // cout << "\n issapce()   :" << isspace(' ');
@@ -14,6 +19,6 @@ int main()
     // cout << "\n toupper()   :" << toupper('a');
     // return 0;
 
-    bool rick = false;
-    cout << rick;
+    // bool rick = false;
+    // cout << rick;
 }   
