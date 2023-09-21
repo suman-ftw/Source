@@ -1,0 +1,13 @@
+.font-size {
+    font-size: 3rem;
+    -webkit-text-fill-color: rgb(255, 255, 255);
+    -webkit-text-stroke: 2px red;
+}
+
+
+.light-color {
+    color: lightpink;
+}
+.dark-color  {
+    background-color: darkslateblue;
+}
