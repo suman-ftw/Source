@@ -8,16 +8,18 @@ const greenBtn = $(".green")
 const redBtn = $(".red")
 const yellowBtn = $(".yellow")
 const blueBtn = $(".blue")
-const body = $("body");
+const doc = $(document);
 
 var levelTitle = $("#level-title");
-var levelnumber = 1;
+var levelnumber = 0;
+var ranArr = [];    //*storing random number 
+var userArr = [];   //* user array to store user input
 var ranNum;
-var startFlag = 1;
+let flag = true;
+var gameOver = new Audio("./sounds/wrong.mp3");
 
-start();
 
-//# function for playing audio....
+//@ function for playing audio....
 function soundAndClick(n) {
     switch (n) {
         case 0:
@@ -58,32 +60,25 @@ function soundAndClick(n) {
     }
 }
 
+//@ for keyboard clicks
+doc.keydown((event) => {
+    levelTitle.text("Level " + levelnumber);
 
-
-//@ To start the game ..........
-function start() {
-    let flag = 1;
-    ranNum = ranFunc();  //* stores a random number
-
-    body.keydown((event) => {
-        levelTitle.text("Level " + levelnumber);
-
-        if (flag === 1) {
-            autoClick(ranNum);
-            flag++;
-        }
-        else {
-            console.log(event.key);
-        }
-    });
-}
-
-
-var ranArr = [];    //*storing random number 
+    if (flag === true) {
+        autoClick();
+        flag = false;
+    }
+    else {
+        console.log(event.key);
+    }
+});
 
 //@ For automatic Click
 function autoClick() {
-    ranNum = ranFunc();
+    userArr = [];       //* cleaned user array
+    levelnumber++;      //* Incremented level
+    ranNum = ranFunc();     //* stores a random number everytime called
+
 
     switch (ranNum) {
         case 0:
@@ -110,11 +105,7 @@ function autoClick() {
             console.log("Autoclick default parameter hit");
             break;
     }
-    userInput();            //! Allows user to input after autoclick
 }
-
-//* user array to store user input
-var userArr = [];
 
 //@ For user clicks .... 
 function userInput() {
@@ -122,56 +113,62 @@ function userInput() {
     greenBtn.on("click", function () {
         soundAndClick(0);
         userArr.push(0)
-        WinOrnot();
+        WinOrnot(userArr.length - 1);
     })
 
     redBtn.on("click", function () {
         soundAndClick(1);
         userArr.push(1)
-        WinOrnot();
+        WinOrnot(userArr.length - 1);
     })
 
     yellowBtn.on("click", function () {
         soundAndClick(2);
         userArr.push(2);
-        WinOrnot();
+        WinOrnot(userArr.length - 1);
     })
     blueBtn.on("click", function () {
         soundAndClick(3);
         userArr.push(3);
-        WinOrnot();
+        WinOrnot(userArr.length - 1);
     })
 
 }
 
+//@ Defining win status 
+function WinOrnot(input) {
 
-var gameOver = new Audio("./sounds/wrong.mp3");
+    if (ranArr[input] === userArr[input]) {
 
-
-//# Defining win status 
-function WinOrnot() {
-
-    if (ranArr.length == userArr.length) {
-        levelnumber++;
-        levelTitle.text("Level " + levelnumber);
-        autoClick();
-    }
-    for (var i = 0; i < arr1.length; i++) {
-        if (ranArr[i] == userArr[i]) {
-            autoClick();
+        if (userArr.length === ranArr.length) {
+            setTimeout(() => {
+                autoClick();
+            }, 1000);
+            console.log("success");
         }
     }
-    gameIsover();
+    else {
+        console.log("wrong");
+        gameIsover();                               // Then called gameover
+        startAgain();
+    }
+
 }
 
-
-function gameIsover(){
+//@ If wrong input happens
+function gameIsover() {
     gameOver.play();
     levelTitle.text("Game Over, Press Any key to Restart");
+    doc.addClass("game-over");
 
-    body.addClass("game-over");
     setTimeout(() => {
-        body.removeClass("game-over");
-    }, 100);
-    start();            //! Again Launch the code to start
+        doc.removeClass("game-over");
+    }, 200);
+}
+
+//@ start again functon
+function startAgain() {
+    ranArr = [];
+    flag = true;
+    levelnumber = 1;
 }
