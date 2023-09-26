@@ -1,9 +1,0 @@
-To list directorires and files and folders:			ls
-To go inside a child directory:						cd nameofDirectory
-To go one level up a directory: 						cd ..							(doubble dot)
-To go to specific path:								cd fullpath
-To go to a user directory: 							cd ~ 								(Tilde)
-To to to the root diretory:							cd /									(slash)
-To go to the start of a line: 							ctrl + A
-To to to the end of a line: 							ctrl + E
-To erase a whole line:								ctrl + U
