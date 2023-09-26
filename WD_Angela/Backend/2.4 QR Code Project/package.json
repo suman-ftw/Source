@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "inquirer": "^9.2.11",
+    "qr-image": "^3.2.0"
+  },
+  "name": "generating-qr",
+  "version": "1.0.0",
+  "description": "generating qr codes",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Rick-Dutta",
+  "license": "ISC"
+}
