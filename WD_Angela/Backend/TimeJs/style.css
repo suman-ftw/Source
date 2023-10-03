@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body,html{
+    height: 100%;
+    width: 100%;
+}
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: lightgrey;
+    height: 50vh;
+    width: 100%;
+}
+#td {
+    color: #7e7a7a;
+    text-align: center;
+    font-family: cursive;
+}
