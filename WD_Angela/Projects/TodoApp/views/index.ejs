@@ -1,0 +1,19 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>To-do List</h1>
+            <input type="text" id= "input-box" placeholder="Enter a task">
+            <button onclick="addTask()">ADD</button>
+
+            <ul id="list-container">
+            </ul>
+        </div>
+    </div>
+
+    <script src="script/script.js"></script>
+    <%-include("partials/footer.ejs") %>
+</body>
+
+
