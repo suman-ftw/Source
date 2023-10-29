@@ -1,12 +1,18 @@
-const box1 = document.getElementById("box1");
 const box = document.getElementsByClassName("box");
+
 
 for (let i = 0; i < 9; i++) {
     box[i].addEventListener("click", () => {
 
-        if(!hasIcon(box[i])) {
+        if (!hasIcon(box[i])) {
             appendChildX(box[i]);
-            automaticAdd();
+            fadeAnimation(box[i]);      //adds animation
+            colorBG(i);               //adds bacgroundcolor
+
+            setTimeout(() => {
+                automaticAdd();
+                gamover();
+            }, 250);
         }
 
     });
@@ -14,13 +20,25 @@ for (let i = 0; i < 9; i++) {
 
 //Generates a new number and adds a 'O' element
 function automaticAdd() {
-    let random = Math.floor(Math.random() * 9)
-    appendChildO(box[random]);
+    const random = Math.floor(Math.random() * 9)
+
+    //if not current index don't have icon then add
+    if(!hasIcon(box[random])) {
+        appendChildO(box[random]);
+        animation2(box[random]);
+    } else {
+        //else call again 
+        automaticAdd();
+        //if condition true then out of recursion
+    }
+
 }
 
+//if parameter or box is not empty then returns - true
 function hasIcon(box) {
 
-    if (box.querySelector("i") !== null ) {
+    //box i element not empty means = full
+    if (box.querySelector("i") !== null) {
         return true;
     } else {
         return false;
@@ -28,16 +46,91 @@ function hasIcon(box) {
 
 }
 
-
 //This function cretes new 'X' child element 
 function appendChildX(input) {
-    let icon = document.createElement("i"); 
-    icon.classList.add("fa-solid", "fa-x");
+    let icon = document.createElement("i");
+    icon.classList.add("fa-solid", "fa-x" , "opacity-zero");
     input.appendChild(icon);
 }
 //This function cretes new 'O' child element 
 function appendChildO(input) {
-    let icon = document.createElement("i"); 
-    icon.classList.add("fa-solid", "fa-o");
+    let icon = document.createElement("i");
+    icon.classList.add("fa-solid", "fa-o", "opacity-zero");
     input.appendChild(icon);
 }
+
+
+//This function animates objects that gets passed in it's parameter
+function fadeAnimation(input){ 
+    let id = input.id;
+    let boxy = $(`#${id} i`);
+
+    boxy.on("click", function() {
+        $(this).fadeOut();
+        $(this).removeClass("opacity-zero");
+        setTimeout(() => {
+            $(this).fadeIn();
+        }, 10);
+
+    });
+
+    boxy.click();
+}
+
+
+//Takes input and animates that object
+//Object must have to be a box
+function animation2(input) {
+    let id = input.id;
+    let boxy = $(`#${id} i`);
+
+    boxy.on("click", function() {
+        setTimeout(() => {
+            $(this).animate({scale: 1, opacity: 1});
+        }, 500);
+    });
+    boxy.click();
+
+}
+
+//adds dropshadow in the backgrund
+function colorBG(input){
+    box[input].classList.add("click-bg");
+    setTimeout(() => {
+        box[input].classList.remove("click-bg");
+    }, 200);
+}
+
+
+// if not gameover then add 'o' element else not
+function gamover() {
+
+    const box1 = document.querySelector("#box1 i");
+    if (box1 == null) {
+        console.log("Box1 is empty")
+    } else {
+        setTimeout(() => {
+            const box1Status = box1.classList.contains('fa-x'); // true
+            if (box1Status == true) {
+                console.log(true);
+            }
+            else if (box1Status == false) {
+                console.log(false);
+            }
+        }, 100);
+    }
+
+
+    // console.log(`box1 status ${box1Status}`);
+   
+}
+
+// function checkWhichElemetn(input) {
+
+// }
+
+
+
+// function restart() {
+
+// }
