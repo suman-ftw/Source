@@ -1,17 +1,23 @@
 const box = document.getElementsByClassName("box");
-
+var boxFullorNot = [];
 
 for (let i = 0; i < 9; i++) {
     box[i].addEventListener("click", () => {
 
         if (!hasIcon(box[i])) {
-            appendChildX(box[i]);
+            append_i_X(box[i]);
             fadeAnimation(box[i]);      //adds animation
             colorBG(i);               //adds bacgroundcolor
 
             setTimeout(() => {
-                automaticAdd();
-                gamover();
+                if (boxFullorNot.length <= 7) {
+                    automaticAdd();
+                    // whoWon();
+                } else {
+                    console.log("Stack is full");
+                    gameover();
+                }
+
             }, 250);
         }
 
@@ -20,19 +26,25 @@ for (let i = 0; i < 9; i++) {
 
 //Generates a new number and adds a 'O' element
 function automaticAdd() {
-    const random = Math.floor(Math.random() * 9)
+    const random = Math.floor(Math.random() * 9);
 
     //if not current index don't have icon then add
     if(!hasIcon(box[random])) {
-        appendChildO(box[random]);
+        append_i_O(box[random]);
         animation2(box[random]);
-    } else {
-        //else call again 
-        automaticAdd();
-        //if condition true then out of recursion
+    } else { 
+        if(boxFullorNot.length < 9) {
+            //else call again 
+            automaticAdd();
+        } else {
+            //if condition true then out of recursion
+            return;
+        }
+        
     }
 
 }
+
 
 //if parameter or box is not empty then returns - true
 function hasIcon(box) {
@@ -46,17 +58,22 @@ function hasIcon(box) {
 
 }
 
-//This function cretes new 'X' child element 
-function appendChildX(input) {
+//This function cretes new 'X' child element
+//Takes "box[?]" element as input
+function append_i_X(input) {
     let icon = document.createElement("i");
     icon.classList.add("fa-solid", "fa-x" , "opacity-zero");
     input.appendChild(icon);
+    boxFullorNot.push(input);
 }
+
+//Takes "box[?]" element as input
 //This function cretes new 'O' child element 
-function appendChildO(input) {
+function append_i_O(input) {
     let icon = document.createElement("i");
     icon.classList.add("fa-solid", "fa-o", "opacity-zero");
     input.appendChild(icon);
+    boxFullorNot.push(input);
 }
 
 
@@ -103,7 +120,7 @@ function colorBG(input){
 
 
 // if not gameover then add 'o' element else not
-function gamover() {
+function whoWon() {
 
     const box1 = document.querySelector("#box1 i");
     if (box1 == null) {
@@ -125,12 +142,14 @@ function gamover() {
    
 }
 
-// function checkWhichElemetn(input) {
 
-// }
+function gameover() {
+    let child = document.querySelectorAll(".box i");
 
+    for (let i = 0; i < 9; i++) {
+        box[i].removeChild(child[i]);
+    }
 
-
-// function restart() {
-
-// }
+    //box length goes to zero
+    boxFullorNot = [];
+}
