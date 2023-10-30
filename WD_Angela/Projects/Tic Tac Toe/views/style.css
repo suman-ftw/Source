@@ -29,6 +29,7 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
+    position: relative;
     
 }
 
@@ -96,4 +97,173 @@ body {
 }
 
 
+/* Horizontal ruler */
+.h_ruler {
+    position: absolute;
+    background-color: #fff;
+    color: #000;
+    width: 100%;
+    border-radius: 20px;
+    height: 5px;
+}
 
+
+
+.left-right {
+    top: 100px;
+    animation: LR_animation;
+    animation-duration: 3s;
+}
+.right-left {
+    top: 100px;
+    animation: RL_animation;
+    animation-duration: 3s;
+}
+.middle-right {
+    top: 340px;
+    animation: MR_animation;
+    animation-duration: 3s;
+}
+.middle-left {
+    top: 340px;
+    animation: ML_animation;
+    animation-duration: 3s;
+}
+.bottom-right {
+    bottom: 100px;
+    animation: BR_animation;
+    animation-duration: 3s;
+}
+.bottom-left {
+    bottom: 100px;
+    animation: BL_animation;
+    animation-duration: 3s;
+}
+
+@keyframes LR_animation {
+    0% {
+        width: 0%;
+        left: 0;
+    }
+    100% {
+        width: 100%;
+        left: 0;
+    }
+}
+@keyframes RL_animation {
+    0% {
+        width: 0%;
+        right: 0;
+    }
+    100% {
+        width: 100%;
+        right: 0;
+    }
+}
+@keyframes MR_animation {
+    0% {
+        width: 0%;
+        left: 0;
+    }
+    100% {
+        width: 100%;
+        left: 0;
+    }
+}
+@keyframes ML_animation {
+    0% {
+        width: 0%;
+        right: 0;
+    }
+    100% {
+        width: 100%;
+        right: 0;
+    }
+}
+@keyframes BR_animation {
+    0% {
+        width: 0%;
+        left: 0;
+    }
+    100% {
+        width: 100%;
+        left: 0;
+    }
+}
+@keyframes BL_animation {
+    0% {
+        width: 0%;
+        right: 0;
+    }
+    100% {
+        width: 100%;
+        right: 0;
+    }
+}
+
+
+
+
+/* Vertical ruler */
+.v_ruler {
+    position: absolute;
+    left: 110px;
+    width: 5px;
+    height: 690px;
+    background-color: white;
+}
+.left-top-bottom {
+    top: 0;
+    animation: LB_animation;
+    animation-duration: 3s;
+
+}
+.left-bottom-top {
+    bottom: 0;
+    animation: LT_animation;
+    animation-duration: 3s;
+}
+.middle-top-bottom {
+    top: 0;
+    left: 340px;
+    animation: MB_animation;
+    animation-duration: 3s;
+}
+.middle-bottom-top {
+    bottom: 0;
+    left: 340px;
+    animation: MT_animation;
+    animation-duration: 3s;
+}
+@keyframes LB_animation {
+    from {
+        height: 0%;
+    }
+    to {
+        height: 100%;
+    }
+}   
+@keyframes LT_animation {
+    from {
+        height: 0%;
+    }
+    to {
+        height: 100%;
+    }
+} 
+@keyframes MB_animation {
+    0% {
+        height: 0%
+    }
+    100% {
+        height: 100%;
+    }
+}
+@keyframes MT_animation {
+    0% {
+        height: 0%
+    }
+    100% {
+        height: 100%;
+    }
+}
