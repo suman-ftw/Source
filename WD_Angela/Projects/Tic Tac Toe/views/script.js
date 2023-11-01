@@ -1,21 +1,35 @@
 const box = document.getElementsByClassName("box");
+const vr = document.querySelector(".v_ruler");
+const hr = document.querySelector(".h_ruler");
+
 var boxFullorNot = [];
+
+var firstColumn = [0, 0, 0]
+var secondColumn = [0, 0, 0];
+var thirdColumn = [0, 0, 0];
+
 
 for (let i = 0; i < 9; i++) {
     box[i].addEventListener("click", () => {
 
         if (!hasIcon(box[i])) {
             append_i_X(box[i]);
+
             fadeAnimation(box[i]);      //adds animation
             colorBG(i);               //adds bacgroundcolor
 
             setTimeout(() => {
                 if (boxFullorNot.length <= 7) {
                     automaticAdd();
-                    // whoWon();
+                    whoWon();
                 } else {
                     console.log("Stack is full");
-                    gameover();
+                    whoWon();
+
+                    setTimeout(() => {
+                        gameover();
+                    }, 1200);
+
                 }
 
             }, 250);
@@ -29,18 +43,18 @@ function automaticAdd() {
     const random = Math.floor(Math.random() * 9);
 
     //if not current index don't have icon then add
-    if(!hasIcon(box[random])) {
+    if (!hasIcon(box[random])) {
         append_i_O(box[random]);
         animation2(box[random]);
-    } else { 
-        if(boxFullorNot.length < 9) {
+    } else {
+        if (boxFullorNot.length < 9) {
             //else call again 
             automaticAdd();
         } else {
             //if condition true then out of recursion
             return;
         }
-        
+
     }
 
 }
@@ -62,9 +76,11 @@ function hasIcon(box) {
 //Takes "box[?]" element as input
 function append_i_X(input) {
     let icon = document.createElement("i");
-    icon.classList.add("fa-solid", "fa-x" , "opacity-zero");
+    icon.classList.add("fa-solid", "fa-x", "opacity-zero");
     input.appendChild(icon);
-    boxFullorNot.push(input);
+    boxFullorNot.push(input);      //Checks all the boxes got full with elements or not 
+
+    authentication(input);
 }
 
 //Takes "box[?]" element as input
@@ -74,15 +90,17 @@ function append_i_O(input) {
     icon.classList.add("fa-solid", "fa-o", "opacity-zero");
     input.appendChild(icon);
     boxFullorNot.push(input);
+
+    authentication(input);
 }
 
 
 //This function animates objects that gets passed in it's parameter
-function fadeAnimation(input){ 
+function fadeAnimation(input) {
     let id = input.id;
     let boxy = $(`#${id} i`);
 
-    boxy.on("click", function() {
+    boxy.on("click", function () {
         $(this).fadeOut();
         $(this).removeClass("opacity-zero");
         setTimeout(() => {
@@ -101,9 +119,9 @@ function animation2(input) {
     let id = input.id;
     let boxy = $(`#${id} i`);
 
-    boxy.on("click", function() {
+    boxy.on("click", function () {
         setTimeout(() => {
-            $(this).animate({scale: 1, opacity: 1});
+            $(this).animate({ scale: 1, opacity: 1 });
         }, 500);
     });
     boxy.click();
@@ -111,45 +129,256 @@ function animation2(input) {
 }
 
 //adds dropshadow in the backgrund
-function colorBG(input){
+function colorBG(input) {
     box[input].classList.add("click-bg");
     setTimeout(() => {
         box[input].classList.remove("click-bg");
     }, 200);
 }
 
-
 // if not gameover then add 'o' element else not
-function whoWon() {
-
-    const box1 = document.querySelector("#box1 i");
-    if (box1 == null) {
-        console.log("Box1 is empty")
-    } else {
-        setTimeout(() => {
-            const box1Status = box1.classList.contains('fa-x'); // true
-            if (box1Status == true) {
-                console.log(true);
-            }
-            else if (box1Status == false) {
-                console.log(false);
-            }
-        }, 100);
-    }
-
-
-    // console.log(`box1 status ${box1Status}`);
-   
-}
-
-
 function gameover() {
-    let child = document.querySelectorAll(".box i");
+
 
     for (let i = 0; i < 9; i++) {
-        box[i].removeChild(child[i]);
+
+        if (box[i].hasChildNodes()) {
+
+            let id = box[i].id;
+            let child = document.querySelector(`#${id} i`);
+            box[i].removeChild(child);
+
+        } else {
+            console.log("not elments");
+        }
     }
+
 
     //box length goes to zero
     boxFullorNot = [];
+
+    //All the values goes to zero
+    firstColumn = [0, 0, 0];
+    secondColumn = [0, 0, 0];
+    thirdColumn = [0, 0, 0];
+}
+
+function authentication(x) {
+    const id = x.id;
+
+    const i_element = document.querySelector(`#${id} i`);
+    const fax = i_element.classList.contains("fa-x");
+
+
+
+    if (fax == true) {
+
+
+        switch (id) {
+            case "box1":
+                firstColumn[0] = 1;
+                break;
+            case "box2":
+                firstColumn[1] = 1;
+                break;
+            case "box3":
+                firstColumn[2] = 1;
+                break;
+
+            case "box4":
+                secondColumn[0] = 1;
+                break;
+            case "box5":
+                secondColumn[1] = 1;
+                break;
+            case "box6":
+                secondColumn[2] = 1;
+                break;
+
+            case "box7":
+                thirdColumn[0] = 1;
+                break;
+            case "box8":
+                thirdColumn[1] = 1;
+                break;
+            case "box9":
+                thirdColumn[2] = 1;
+                break;
+
+            default:
+                console.log("Array intialization error");
+                break;
+        }
+
+
+    } else if (fax == false) {
+
+        switch (id) {
+            case "box1":
+                firstColumn[0] = 2;
+                break;
+            case "box2":
+                firstColumn[1] = 2;
+                break;
+            case "box3":
+                firstColumn[2] = 2;
+                break;
+
+            case "box4":
+                secondColumn[0] = 2;
+                break;
+            case "box5":
+                secondColumn[1] = 2;
+                break;
+            case "box6":
+                secondColumn[2] = 2;
+                break;
+
+            case "box7":
+                thirdColumn[0] = 2;
+                break;
+            case "box8":
+                thirdColumn[1] = 2;
+                break;
+            case "box9":
+                thirdColumn[2] = 2;
+                break;
+
+            default:
+                console.log("Array intialization error");
+                break;
+        }
+    }
+}
+
+
+function whoWon() {
+
+    //@ Condtions for "x" element with horizontal line..............
+    if (firstColumn[0] === 1 && firstColumn[1] === 1 && firstColumn[2] === 1) {
+        hr.classList.add("left-right");
+        setTimeout(() => {
+            hr.classList.remove("left-right");
+            gameover();
+        }, 1200);
+    } else if (secondColumn[0] === 1 && secondColumn[1] === 1 && secondColumn[2] === 1) {
+        hr.classList.add("middle-right")
+        setTimeout(() => {
+            hr.classList.remove("middle-right");
+            gameover();
+
+        }, 1200);
+    } else if (thirdColumn[0] === 1 && thirdColumn[1] === 1 && thirdColumn[2] === 1) {
+        hr.classList.add("bottom-right")
+        setTimeout(() => {
+            hr.classList.remove("bottom-right");
+            gameover();
+
+        }, 1200);
+    }
+
+
+    //* Conditions for "X" element with vertical line
+    if (firstColumn[0] === 1 && secondColumn[0] === 1 && thirdColumn[0] === 1) {
+        vr.classList.add("left-top-bottom");
+        setTimeout(() => {
+            vr.classList.remove("left-top-bottom");
+            gameover();
+
+        }, 1200);
+    } else if (firstColumn[1] === 1 && secondColumn[1] === 1 && thirdColumn[1] === 1) {
+        vr.classList.add("middle-top-bottom");
+        setTimeout(() => {
+            vr.classList.remove("middle-top-bottom");
+            gameover();
+
+        }, 1200);
+    } else if (firstColumn[2] === 1 && secondColumn[2] === 1 && thirdColumn[2] === 1) {
+        vr.classList.add("right-top-bottom");
+        setTimeout(() => {
+            vr.classList.remove("right-top-bottom");
+            gameover();
+
+        }, 1200);
+    }
+
+    //* condition for "X" element with vertical line  
+    if (firstColumn[0] === 1 && secondColumn[1] === 1 && thirdColumn[2] === 1) {
+        vr.classList.add("zero-nine");
+        setTimeout(() => {
+            vr.classList.remove("zero-nine");
+            gameover();
+
+        }, 1200);
+    } else if (firstColumn[2] === 1 && secondColumn[1] === 1 && thirdColumn[0] === 1) {
+        vr.classList.add("three-seven");
+        setTimeout(() => {
+            vr.classList.remove("three-seven");
+            gameover();
+
+        }, 1200);
+    }
+
+
+
+
+    //@ Condition for "o" element with horizontal line..................
+    if (firstColumn[0] === 2 && firstColumn[1] === 2 && firstColumn[2] === 2) {
+        hr.classList.add("left-right");
+        setTimeout(() => {
+            hr.classList.remove("left-right");
+            gameover();
+        }, 1200);
+    } else if (secondColumn[0] === 2 && secondColumn[1] === 2 && secondColumn[2] === 2) {
+        hr.classList.add("middle-right")
+        setTimeout(() => {
+            hr.classList.remove("middle-right");
+            gameover();
+        }, 1200);
+    } else if (thirdColumn[0] === 2 && thirdColumn[1] === 2 && thirdColumn[2] === 2) {
+        hr.classList.add("bottom-right")
+        setTimeout(() => {
+            hr.classList.remove("bottom-right");
+            gameover();
+        }, 1200);
+    }
+
+
+    //Conditions for "O" element with vertical line
+    if (firstColumn[0] === 2 && secondColumn[0] === 2 && thirdColumn[0] === 2) {
+        vr.classList.add("left-top-bottom");
+        setTimeout(() => {
+            vr.classList.remove("left-top-bottom");
+            gameover();
+        }, 1200);
+    } else if (firstColumn[1] === 2 && secondColumn[1] === 2 && thirdColumn[1] === 2) {
+        vr.classList.add("middle-top-bottom");
+        setTimeout(() => {
+            vr.classList.remove("middle-top-bottom");
+            gameover();
+        }, 1200);
+    } else if (firstColumn[2] === 2 && secondColumn[2] === 2 && thirdColumn[2] === 2) {
+        vr.classList.add("right-top-bottom");
+        setTimeout(() => {
+            vr.classList.remove("right-top-bottom");
+            gameover();
+        }, 1200);
+    }
+
+    //condition for "X" element with vertical line  
+    if (firstColumn[0] === 2 && secondColumn[1] === 2 && thirdColumn[2] === 2) {
+        vr.classList.add("zero-nine");
+        setTimeout(() => {
+            vr.classList.remove("zero-nine");
+            gameover();
+        }, 1200);
+    } else if (firstColumn[2] === 2 && secondColumn[1] === 2 && thirdColumn[0] === 2) {
+        vr.classList.add("three-seven");
+        setTimeout(() => {
+            vr.classList.remove("three-seven");
+            gameover();
+        }, 1200);
+    }
+
+
 }
