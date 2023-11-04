@@ -28,7 +28,18 @@ db.query("SELECT country, wheat_production FROM world_food WHERE wheat_productio
 
 
 //~ Doubble pipe || means merge in Database
+//Where starting is 'I'
 db.query("SELECT country, rice_production FROM world_food WHERE country LIKE 'I' || '%' ", (err, res) => {
+    if (err) {
+        console.log("Error executing query", err.stack);
+    } else {
+        console.log(res.rows);
+    }
+}); 
+
+
+//Where ending is 'a'
+db.query("SELECT country, rice_production FROM world_food WHERE country LIKE '%' || 'a' ", (err, res) => {
     if (err) {
         console.log("Error executing query", err.stack);
     } else {
