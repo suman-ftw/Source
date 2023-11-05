@@ -1,12 +1,24 @@
 const box = document.getElementsByClassName("box");
 const vr = document.querySelector(".v_ruler");
 const hr = document.querySelector(".h_ruler");
+const x_scoreText = document.querySelector(".score-x");
+const o_scoreText = document.querySelector(".score-o");
+const body = document.getElementById("html-body");
+
 
 var boxFullorNot = [];
 
 var firstColumn = [0, 0, 0]
 var secondColumn = [0, 0, 0];
 var thirdColumn = [0, 0, 0];
+
+//Default value of score
+var scoreX = 0;
+var scoreO = 0;
+
+//Default Value printing
+x_scoreText.textContent = scoreX;
+o_scoreText.textContent = scoreO;
 
 
 for (let i = 0; i < 9; i++) {
@@ -58,7 +70,6 @@ function automaticAdd() {
     }
 
 }
-
 
 //if parameter or box is not empty then returns - true
 function hasIcon(box) {
@@ -260,20 +271,21 @@ function whoWon() {
         setTimeout(() => {
             hr.classList.remove("left-right");
             gameover();
+            updateScoreX();
         }, 1200);
     } else if (secondColumn[0] === 1 && secondColumn[1] === 1 && secondColumn[2] === 1) {
         hr.classList.add("middle-right")
         setTimeout(() => {
             hr.classList.remove("middle-right");
             gameover();
-
+            updateScoreX();
         }, 1200);
     } else if (thirdColumn[0] === 1 && thirdColumn[1] === 1 && thirdColumn[2] === 1) {
         hr.classList.add("bottom-right")
         setTimeout(() => {
             hr.classList.remove("bottom-right");
             gameover();
-
+            updateScoreX();
         }, 1200);
     }
 
@@ -284,21 +296,21 @@ function whoWon() {
         setTimeout(() => {
             vr.classList.remove("left-top-bottom");
             gameover();
-
+            updateScoreX();
         }, 1200);
     } else if (firstColumn[1] === 1 && secondColumn[1] === 1 && thirdColumn[1] === 1) {
         vr.classList.add("middle-top-bottom");
         setTimeout(() => {
             vr.classList.remove("middle-top-bottom");
             gameover();
-
+            updateScoreX();
         }, 1200);
     } else if (firstColumn[2] === 1 && secondColumn[2] === 1 && thirdColumn[2] === 1) {
         vr.classList.add("right-top-bottom");
         setTimeout(() => {
             vr.classList.remove("right-top-bottom");
             gameover();
-
+            updateScoreX();
         }, 1200);
     }
 
@@ -308,14 +320,14 @@ function whoWon() {
         setTimeout(() => {
             vr.classList.remove("zero-nine");
             gameover();
-
+            updateScoreX();
         }, 1200);
     } else if (firstColumn[2] === 1 && secondColumn[1] === 1 && thirdColumn[0] === 1) {
         vr.classList.add("three-seven");
         setTimeout(() => {
             vr.classList.remove("three-seven");
             gameover();
-
+            updateScoreX();
         }, 1200);
     }
 
@@ -328,18 +340,21 @@ function whoWon() {
         setTimeout(() => {
             hr.classList.remove("left-right");
             gameover();
+            updateScoreO();
         }, 1200);
     } else if (secondColumn[0] === 2 && secondColumn[1] === 2 && secondColumn[2] === 2) {
         hr.classList.add("middle-right")
         setTimeout(() => {
             hr.classList.remove("middle-right");
             gameover();
+            updateScoreO();
         }, 1200);
     } else if (thirdColumn[0] === 2 && thirdColumn[1] === 2 && thirdColumn[2] === 2) {
         hr.classList.add("bottom-right")
         setTimeout(() => {
             hr.classList.remove("bottom-right");
             gameover();
+            updateScoreO();
         }, 1200);
     }
 
@@ -350,18 +365,21 @@ function whoWon() {
         setTimeout(() => {
             vr.classList.remove("left-top-bottom");
             gameover();
+            updateScoreO();
         }, 1200);
     } else if (firstColumn[1] === 2 && secondColumn[1] === 2 && thirdColumn[1] === 2) {
         vr.classList.add("middle-top-bottom");
         setTimeout(() => {
             vr.classList.remove("middle-top-bottom");
             gameover();
+            updateScoreO();
         }, 1200);
     } else if (firstColumn[2] === 2 && secondColumn[2] === 2 && thirdColumn[2] === 2) {
         vr.classList.add("right-top-bottom");
         setTimeout(() => {
             vr.classList.remove("right-top-bottom");
             gameover();
+            updateScoreO();
         }, 1200);
     }
 
@@ -371,14 +389,58 @@ function whoWon() {
         setTimeout(() => {
             vr.classList.remove("zero-nine");
             gameover();
+            updateScoreO();
         }, 1200);
     } else if (firstColumn[2] === 2 && secondColumn[1] === 2 && thirdColumn[0] === 2) {
         vr.classList.add("three-seven");
         setTimeout(() => {
             vr.classList.remove("three-seven");
             gameover();
+            updateScoreO();
         }, 1200);
     }
 
 
 }
+
+//To update the score count 
+function updateScoreX() {
+    scoreX++;
+    x_scoreText.textContent = scoreX;
+}
+function updateScoreO() {
+    scoreO++;
+    o_scoreText.textContent = `${scoreO}`;
+}
+
+let reserverd_random_class;
+function setTheme() {
+
+    const themeContainer = [
+        "night-fade", "warm-flame", "rainy-ashvile", 
+        "winter-neva", "heavy-rain", "new-york", "polite-rumors", 
+        "magic-lake"
+    ];
+    const randomNumber = Math.floor(Math.random() * themeContainer.length);
+    const randomClass = themeContainer[randomNumber];
+    body.classList.add(randomClass);
+
+    reserverd_random_class = randomClass;
+}
+
+//To change the theme 
+function themeElement() {
+    const themebtn = document.getElementById("theme");
+    themebtn.addEventListener("click", () => {
+        if (reserverd_random_class !== undefined) {
+            console.log(reserverd_random_class);
+            body.classList.remove(reserverd_random_class);
+            setTheme();
+        } else {
+            setTheme();
+        }
+
+    })
+}
+themeElement();
+
