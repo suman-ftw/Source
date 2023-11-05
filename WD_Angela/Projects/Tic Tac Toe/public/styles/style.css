@@ -1,0 +1,496 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --lineColor: grey;
+    --win-line:  #fff;
+}
+
+body,
+html {
+    position: relative;
+    width: 100%;
+    width: 100%;
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ACB6E5;
+}
+
+.container {
+    max-height: 36.458333333333336vw;
+    max-width: 36.458333333333336vw;
+    border-radius: 20px;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    position: relative;
+
+}
+
+.box {
+    width: calc(36.458333333333336vw / 3);
+    height: calc(36.458333333333336vw / 3);
+}
+
+.box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box:hover {
+    cursor: pointer;
+}
+
+.fa-x {
+    font-size: 5vw;
+    color: #fff;
+}
+
+.fa-o {
+    font-size: 5vw;
+    color: #fff;
+}
+
+.low-visiblity {
+    opacity: 50%;
+}
+
+#box1 {
+    border: solid var(--lineColor);
+    border-width: 0px 2px 2px 0px;
+}
+
+#box2 {
+    border: solid var(--lineColor);
+    border-width: 0px 2px 2px 0px;
+}
+
+#box3 {
+    border: solid var(--lineColor);
+    border-width: 0px 0px 2px 0px;
+}
+
+#box4 {
+    border: solid var(--lineColor);
+    border-width: 0px 2px 2px 0px;
+}
+
+#box5 {
+    border: solid var(--lineColor);
+    border-width: 0px 2px 2px 0px;
+}
+
+#box6 {
+    border: solid var(--lineColor);
+    border-width: 0px 0px 2px 0px;
+}
+
+#box7 {
+    border: solid var(--lineColor);
+    border-width: 0px 2px 0px 0px;
+}
+
+#box8 {
+    border: solid var(--lineColor);
+    border-width: 0px 2px 0px 0px;
+}
+
+.opacity-zero {
+    opacity: 0;
+}
+
+.click-bg {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+
+/*@.............Horizontal ruler............*/
+.h_ruler {
+    position: absolute;
+    background-color: var(--win-line);
+    width: 100%;
+    border-radius: 20px;
+    border-radius: 20px;
+    height: .4vw;
+    visibility: hidden;
+}
+
+.left-right {
+    top: 5.7vw;
+    ;
+    animation: LR_animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.right-left {
+    top: 5.7vw;
+    ;
+    animation: RL_animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+/*? Why top property in vw */
+/*= because when screen resizes line also shrinks. By this how line stays in one place */
+.middle-right {
+    top: 18vw;
+    animation: MR_animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.middle-left {
+    top: 18vw;
+    animation: ML_animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.bottom-right {
+    bottom: 5.9vw;
+    animation: BR_animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.bottom-left {
+    bottom: 5.9vw;
+    animation: BL_animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+@keyframes LR_animation {
+    0% {
+        width: 0%;
+        left: 0;
+    }
+
+    100% {
+        width: 100%;
+        left: 0;
+    }
+}
+
+@keyframes RL_animation {
+    0% {
+        width: 0%;
+        right: 0;
+    }
+
+    100% {
+        width: 100%;
+        right: 0;
+    }
+}
+
+@keyframes MR_animation {
+    0% {
+        width: 0%;
+        left: 0;
+    }
+
+    100% {
+        width: 100%;
+        left: 0;
+    }
+}
+
+@keyframes ML_animation {
+    0% {
+        width: 0%;
+        right: 0;
+    }
+
+    100% {
+        width: 100%;
+        right: 0;
+    }
+}
+
+@keyframes BR_animation {
+    0% {
+        width: 0%;
+        left: 0;
+    }
+
+    100% {
+        width: 100%;
+        left: 0;
+    }
+}
+
+@keyframes BL_animation {
+    0% {
+        width: 0%;
+        right: 0;
+    }
+
+    100% {
+        width: 100%;
+        right: 0;
+    }
+}
+
+
+
+
+/*@................Vertical ruler................*/
+.v_ruler {
+    position: absolute;
+    width: .4vw;
+    height: 100%;
+    background-color: var(--win-line);
+    border-radius: 20px;
+    visibility: hidden;
+}
+
+@keyframes vertical-animation {
+    from {
+        height: 0%;
+    }
+
+    to {
+        height: 100%;
+    }
+}
+
+.left-top-bottom {
+    top: 0;
+    left: 5.77vw;
+    animation: vertical-animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.left-bottom-top {
+    bottom: 0;
+    left: 5.77vw;
+    animation: vertical-animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.middle-top-bottom {
+    top: 0;
+    left: 17.9vw;
+    animation: vertical-animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.middle-bottom-top {
+    bottom: 0;
+    left: 17.9vw;
+    animation: vertical-animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.right-top-bottom {
+    top: 0;
+    right: 5.84vw;
+    animation: vertical-animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.right-bottom-top {
+    bottom: 0;
+    right: 5.84vw;
+    animation: vertical-animation;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+/*@ Diagonal line css */
+.zero-nine {
+    position: absolute;
+    animation: vertical-animation;
+    transform-origin: top right;
+    top: 5vw;
+    left: 5vw;
+    rotate: 315deg;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.nine-zero {
+    position: absolute;
+    animation: vertical-animation;
+    transform-origin: bottom right;
+    bottom: 4.9vw;
+    right: 4.7vw;
+    rotate: 315deg;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.three-seven {
+    position: absolute;
+    animation: vertical-animation;
+    transform-origin: top right;
+    top: 5.5vw;
+    right: 5.5vw;
+    rotate: 45deg;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+.seven-three {
+    position: absolute;
+    animation: vertical-animation;
+    transform-origin: bottom left;
+    bottom: 4.9vw;
+    left: 4.5vw;
+    rotate: 45deg;
+    animation-duration: .5s;
+    visibility: visible;
+}
+
+
+/* Score bar design */
+.score {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+    top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: calc(80vw - 200px);
+    gap: 6vw;
+}
+
+.score_count {
+    color: var(--lineColor);
+    font-family: Poppins;
+    font-size: 1.5vw;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.score_count::selection {
+    background-color: transparent;
+}
+
+/* Footer design */
+
+.footer-text {
+    font-family: Poppins;
+    position: absolute;
+    bottom: 0;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    color: var(--lineColor);
+}
+
+.footer-text::selection {
+    color: #fff;
+    background-color: #4a4a4a;
+}
+
+.restart {
+    height: 155px;
+    width: fit-content;
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 0;
+    left: 30px;
+    gap: 20px;
+
+}
+
+/* Restart button */
+.btn {
+  align-items: center;
+  appearance: none;
+  background-color: transparent;
+  filter: blur(1px);
+  border: 1px solid #ffffff;
+  border-radius: .375em;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: Poppins;
+  font-size: 1rem;
+  height: 2.5em;
+  justify-content: center;
+  line-height: 1.5;
+  padding: calc(.5em - 1px) 2em;
+  position: relative;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: top;
+  white-space: nowrap;
+  opacity: 100%;
+}
+
+.btn:active {
+    box-shadow: rgba(0, 2, 12, 0.164) 0 0 0 .125em;
+  outline: 0;
+}
+
+.btn:focus {
+  outline: 0;
+}
+
+.btn:hover {
+  border-color: #fff;
+  filter: blur(0px);
+}
+
+.score-x {
+    color: #fff;
+}
+.score-o {
+    color: #fff;
+}
+
+/* Theme colors for body */
+.warm-flame {
+    background: #fad0c4;
+}
+.night-fade {
+    background: #a18cd1;
+}
+.rainy-ashvile {
+    background: #fbc2eb;
+}
+.winter-neva {
+    background: #c2e9fb;
+}
+.heavy-rain {
+    background: #e2ebf0;
+}
+.new-york {
+    background: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%);
+}
+.kind-steel {
+    background: linear-gradient(-20deg, #e9defa 0%, #fbfcdb 100%);
+}
+.polite-rumors {
+    background: linear-gradient(to top, #a7a6cb 0%, #8989ba 52%, #8989ba 100%);
+}
+.magic-lake {
+    background: linear-gradient(to top, #d5dee7 0%, #ffafbd 0%, #c9ffbf 100%);
+}

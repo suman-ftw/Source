@@ -1,16 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tic Tac Toe</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
-<body>
+
+<body id="html-body">
 
     <div class="score">
-        <div class="score_count x" draggable="false">Score X : </div>
-        <div class="score_count o" draggable="false">Score O : </div>
+        <div class="score_count x" draggable="true">Score X :  <span class="score-x"></span></div>
+        <div class="score_count o" draggable="true">Score O :  <span class="score-o"></span> </div>
+    </div>
+
+    <div class="restart">
+        <a method="POST" href="/restart">
+            <button class="btn">
+                Restart
+            </button>
+        </a>
+
+        <button id="theme" class="theme btn">
+            Change Theme
+        </button>
     </div>
 
     <div class="container">
@@ -25,7 +39,7 @@
             <div class="box" id="box8"></div>
             <div class="box" id="box9"></div>
 
-            <div class="h_ruler" ></div>
+            <div class="h_ruler"></div>
             <div class="v_ruler"></div>
         </div>
     </div>
@@ -36,6 +50,7 @@
 
     <script src="https://kit.fontawesome.com/23d048e24f.js" crossorigin="anonymous"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
