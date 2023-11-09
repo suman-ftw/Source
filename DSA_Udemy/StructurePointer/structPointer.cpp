@@ -10,7 +10,9 @@ struct Rectangle
 
 void dynamic() {
     struct Rectangle *p;
-    p = (struct Rectangle *) malloc(sizeof(struct Rectangle));
+    struct Rectangle *q;
+    p = (struct Rectangle *) malloc(sizeof(struct Rectangle));                  //! C syntax
+    q = new Rectangle;                                                          //! C++ syntax
 }
 
 int main()

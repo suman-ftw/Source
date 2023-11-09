@@ -31,8 +31,8 @@ int main()
     //= Complex numbers are the numbers that are expressed in the form of a+ib where, a,b are real numbers and 'i' is an imaginary number called “iota”. 
     //= The value of i = (√-1). For example, 2+3i is a complex number, where 2 is a real number (Re) and 3i is an imaginary number (Im).
 
-    struct Rectangle r2;
-    struct Rectangle r3[3];     //Array of sturucture variable declartion
+    Rectangle r2;         //! In c++ struct keyword while declaring stucture variable is not mandatory but in C it is mandatory
+    struct Rectangle r3[3];     //*Array of sturucture variable declartion
 
     printf("%d %d \n", sizeof(r2), sizeof(r1));
 
