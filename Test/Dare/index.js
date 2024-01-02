@@ -7,6 +7,6 @@ for (let i = 0; i < a.length; i++) {
         document.log("Meats")
     } 
     else if (i == 3) {
-        document.log("Meeting")
+        document.log("Meeting");
     }
 }

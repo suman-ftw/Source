@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body,html{
+    height: 100%;
+    width: 100%;
+    background-color: #000000;
+    background-image: url("https://www.transparenttextures.com/patterns/binding-dark.png");
+}
+main {
+    width: 67.6%;
+    position: relative;
+    margin: auto;
+    min-height: 80vh;
+    padding-bottom: 30px;
+    border: 1px solid white;
+}
+
+footer {
+    position: absolute;
+    height: 30px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
