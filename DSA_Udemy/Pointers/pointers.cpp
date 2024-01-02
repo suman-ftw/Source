@@ -16,7 +16,7 @@ int main()
     p = (int *)malloc(5 * sizeof(int));                 // Becuase malloc returns a void pointer that why we need to typecast it to int
     printf("Size of *p after malloc: %d \n", sizeof(*p));
 
-    //* Allocaing memory using new ......
+    //* Allocaing memory using new ......n
     p2 = new int[5];
     printf("Size of *p2 after new: %d \n", sizeof(*p2));
     

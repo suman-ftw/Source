@@ -91,3 +91,11 @@ int main()
 {
     return 0;
 }
+
+// "cpp": "cd $dir && g++ $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+// "c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+
+
+// "cpp": "g++ -o  $fileNameWithoutExt $fileName &&./$fileNameWithoutExt",
+//"py": "python $fileName",
+//"c": "g++ -o  $fileNameWithoutExt $fileName &&./$fileNameWithoutExt"
