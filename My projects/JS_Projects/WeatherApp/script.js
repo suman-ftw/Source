@@ -4,15 +4,14 @@ const searchBox = document.querySelector(".search input");
 const searchBtn = document.querySelector(".search button");
 const weatherIcon = document.querySelector(".weather-icon");
 
-
-async function checkWheater(city) {
+async function checkWhether(city) {
     const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
-
+    
     if (response.status == 404) {
         document.querySelector(".error").style.display = "block";
         document.querySelector(".weather").style.display = "none";
     } else {
-
+        
         var data = await response.json();
 
         document.querySelector(".city").innerHTML = data.name;
@@ -43,5 +42,6 @@ async function checkWheater(city) {
 }
 
 searchBtn.addEventListener("click", () => {
-    checkWheater(searchBox.value);
+   checkWhether(searchBox.value);
+   console.log(searchBox.value);
 })

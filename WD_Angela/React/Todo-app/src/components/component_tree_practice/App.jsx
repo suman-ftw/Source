@@ -13,9 +13,10 @@ function App() {
 
   function addItem() {
     setItems(prevItems => {
-      return [...prevItems, inputText];
+      return [inputText, ...prevItems];
     });
     setInputText("");
+    console.log(items);
   }
 
   function deleteItem(id) {
