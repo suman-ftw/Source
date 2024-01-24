@@ -3,7 +3,7 @@ using namespace std;
 //! class is like a template
 //@ we can make class of 3 types public, private, protected
 
-class student           //$sudent class;
+class student           //$student class;
 {
 public:             //$public access modifier
 /* there are 3 access modifier: PUBLIC PRIVATE PROTECTED*/
