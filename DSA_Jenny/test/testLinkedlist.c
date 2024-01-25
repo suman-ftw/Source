@@ -1,13 +1,18 @@
 #include <stdio.h>
 int main()
 {
+  // structure is user defined datatype
+
+  //! singly linked list
   struct node
   {
     int a;
     struct node *next;
-  }; 
+  };
 
   struct node mem1, mem2;
+  struct node *head = &mem1;
+
   mem1.a = 33;
   mem1.next = &mem2;
 
