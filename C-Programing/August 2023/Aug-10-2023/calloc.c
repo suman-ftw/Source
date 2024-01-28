@@ -2,7 +2,7 @@
 #include <stdlib.h>
 int main()
 {
-    //* using malloc functoin and taking inputs from the user to create the heap size
+    //* using malloc function and taking inputs from the user to create the heap size
     int *b;
     int n;
     //@ Taking input from user to create a heap;
@@ -11,7 +11,7 @@ int main()
 
     b = (int *)calloc(n, sizeof(int));
 
-    //@ intializing values insize heap
+    //@ initializing values inside heap
     for (int i = 0; i < n; i++)
     {
         printf("Enter the value at %d of the array: ", i);
