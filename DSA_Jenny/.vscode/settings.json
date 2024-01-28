@@ -3,9 +3,11 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "files.associations": {
     "*.ejs": "html",
-    "algorithm": "cpp"
+    "algorithm": "cpp",
+    "stdio.h": "c",
+    "conio.h": "c"
   },
   "[cpp]": {
     "editor.defaultFormatter": "ms-vscode.cpptools"
-  }
+  },
 }
