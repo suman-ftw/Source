@@ -14,7 +14,6 @@ int main()
     cout << "Modified score: " << scores.at(0) << endl;                     //returns value at index 0
     cout << "Size of score array: " << scores.size() << endl;               //returns size of vector array
     scores.push_back(99);                                                   //pushes an element at the end of array
-
     cout << scores[4];
 
     return 0;
