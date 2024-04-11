@@ -26,7 +26,7 @@ int main()
 {
     int a[5] = {23, 8, 64, 82, 93};
 
-    // ArrayParameter(a, 5);
+    ArrayParameter(a, 5);
     forFun();
     return 0;
 }

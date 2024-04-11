@@ -3,7 +3,7 @@ int main()
 {
 
   int array[15], size, i, *arrayPointer;
-  arrayPointer = array; // Because array stores the base address ;
+  arrayPointer = array; // Because array stores the base address;
   printf("Enter the size of array you want: ");
   scanf("%d", &size);
   array[2] = 33;

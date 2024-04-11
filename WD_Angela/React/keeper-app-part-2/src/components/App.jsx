@@ -5,8 +5,6 @@ import Note from "./Note";
 import Notes from "../notes";
 
 
-
-
 export default function App() {
     return (
         <div>

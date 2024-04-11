@@ -1,0 +1,79 @@
+/* /**
+ * animation: LR_animation;
+ * 
+ * animation-duration: 0.5s;
+ * 
+ * animation: MR_animation;
+ * 
+ * animation-duration: 0.5s;
+ * 
+ * animation: BR_animation;
+ * 
+ * animation-duration: 0.5s;
+ *
+ * @format
+ */
+
+/* @keyframes LR_animation {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+
+  100% {
+    width: 100%;
+    left: 0;
+  }
+}
+
+@keyframes MR_animation {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+
+  100% {
+    width: 100%;
+    left: 0;
+  }
+}
+
+@keyframes BR_animation {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+
+  100% {
+    width: 100%;
+    left: 0;
+  }
+}
+
+@keyframes vertical-animation {
+  from {
+    height: 0%;
+  }
+
+  to {
+    height: 100%;
+  }
+} */
+/* animation: vertical-animation;
+
+animation-duration: 0.5s;
+
+animation: vertical-animation;
+
+animation-duration: 0.5s;
+
+animation: vertical-animation;
+
+animation-duration: 0.5s;
+
+animation: vertical-animation;
+
+animation-duration: 0.5s !important; */
+/* animation: vertical-animation;
+
+animation-duration: 0.5s; */

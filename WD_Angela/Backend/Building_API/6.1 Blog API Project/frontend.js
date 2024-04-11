@@ -44,7 +44,7 @@ app.get("/edit/:id", async (req, res) => {
     }
 });
 
-//This route will render what to show after create post page getting submited
+//This route will render what to show after create post page getting submitted
 app.post("/api/posts", async (req, res) => {
     try {
         const response = await axios.post(`${API_URL}/posts`, req.body);
@@ -75,5 +75,5 @@ app.get("/api/posts/delete/:id", async (req, res) => {
   
 
 app.listen(port, () => {
-    console.log(`Server started at http://localhost:${port}`);
+    console.log(`Server started at https://localhost:${port}`);
 })

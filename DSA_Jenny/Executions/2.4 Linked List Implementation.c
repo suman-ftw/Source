@@ -43,6 +43,7 @@ int main()
       newNode->next = 0;
     }
     iteration++;
+    count++;
 
     if (size == iteration)
     {
@@ -67,7 +68,6 @@ int main()
   {
     printf("%d \n", temp->data);
     temp = temp->next;
-    count++;
   }
 
   getch();
