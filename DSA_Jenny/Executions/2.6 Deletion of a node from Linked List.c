@@ -8,10 +8,118 @@ struct node
 };
 typedef struct node Node;
 
-int delNodeFirst(Node **head, char status[]);
-int delNodeLast(Node **head, char status[]);
-int delFromPosition(Node **head, char status[]);
-void printData(Node **head, Node **temp);
+int delFromPosition(Node **head, char status[])
+{
+  int pos, i = 0;
+  Node *temp, *nextNode;
+  if (head == NULL)
+  {
+    strcpy(status, "Linked list is empty");
+    return 0;
+  }
+  else
+  {
+    temp = *head;
+    nextNode = *head;
+    printf("Enter position from where you want to delete: ");
+    scanf(" %d", &pos);
+    while (i < pos - 1)
+    {
+      temp = nextNode;
+      nextNode = nextNode->next;
+      i++;
+    }
+    temp->next = nextNode->next;
+    strcpy(status, "Item Deleted");
+    free(nextNode);
+    return 1;
+  }
+}
+int delNodeFirst(Node **head, char status[]) //** means pointer to a pointer
+{
+  char choice;
+  if (*head == NULL)
+  {
+    strcpy(status, "Linked List is Empty");
+    return 0;
+  }
+  else
+  {
+    printf("Delete this -> %d data (y/n) ?: ", (*head)->data);
+    scanf(" %c", &choice);
+    if (choice == 'y')
+    {
+      Node *temp;
+      temp = *head;
+      *head = temp->next;
+      free(temp);
+      strcpy(status, "Deleted");
+      return 1;
+    }
+    else
+    {
+      strcpy(status, "Item not Deleted");
+      return 0;
+    }
+  }
+}
+void printData(Node **head, Node **temp)
+{
+  if (*head != NULL)
+  {
+    *temp = *head;
+    while (*temp != NULL)
+    {
+      printf("%d \n", (*temp)->data);
+      *temp = (*temp)->next;
+    }
+  }
+}
+int delNodeLast(Node **head, char status[])
+{
+  Node *temp, *prev;
+  int choice;
+
+  if (*head == NULL)
+  {
+    strcpy(status, "Linked List is Empty");
+  }
+  else
+  {
+    temp = *head;
+    prev = NULL;
+
+    while (temp->next != NULL)
+    {
+      prev = temp;
+      temp = temp->next;
+    }
+
+    printf("Delete this -> %d data (y/n) ?: ", temp->data);
+    scanf(" %c", &choice);
+
+    if (choice == 'y')
+    {
+      if (prev != NULL)
+      {
+        prev->next = NULL; // Update the next pointer of the second-to-last node
+      }
+      else
+      {
+        *head = NULL; // If there is only one node in the list
+      }
+
+      free(temp);
+      strcpy(status, "Deleted");
+      return 1;
+    }
+    else
+    {
+      strcpy(status, "Item not Deleted");
+      return 0;
+    }
+  }
+}
 
 int main()
 {
@@ -73,118 +181,4 @@ int main()
   return 0;
 }
 
-int delNodeFirst(Node **head, char status[]) //** means pointer to a pointer
-{
-  char choice;
-  if (*head == NULL)
-  {
-    strcpy(status, "Linked List is Empty");
-    return 0;
-  }
-  else
-  {
-    printf("Delete this -> %d data (y/n) ?: ", (*head)->data);
-    scanf(" %c", &choice);
-    if (choice == 'y')
-    {
-      Node *temp;
-      temp = *head;
-      *head = temp->next;
-      free(temp);
-      strcpy(status, "Deleted");
-      return 1;
-    }
-    else
-    {
-      strcpy(status, "Item not Deleted");
-      return 0;
-    }
-  }
-}
 
-int delNodeLast(Node **head, char status[])
-{
-  Node *temp, *prev;
-  int choice;
-
-  if (*head == NULL)
-  {
-    strcpy(status, "Linked List is Empty");
-  }
-  else
-  {
-    temp = *head;
-    prev = NULL;
-
-    while (temp->next != NULL)
-    {
-      prev = temp;
-      temp = temp->next;
-    }
-
-    printf("Delete this -> %d data (y/n) ?: ", temp->data);
-    scanf(" %c", &choice);
-
-    if (choice == 'y')
-    {
-      if (prev != NULL)
-      {
-        prev->next = NULL; // Update the next pointer of the second-to-last node
-      }
-      else
-      {
-        *head = NULL; // If there is only one node in the list
-      }
-
-      free(temp);
-      strcpy(status, "Deleted");
-      return 1;
-    }
-    else
-    {
-      strcpy(status, "Item not Deleted");
-      return 0;
-    }
-  }
-}
-
-int delFromPosition(Node **head, char status[])
-{
-  int pos, i = 0;
-  Node *temp, *nextNode;
-  if (head == NULL)
-  {
-    strcpy(status, "Linked list is empty");
-    return 0;
-  }
-  else
-  {
-    temp = *head;
-    nextNode = *head;
-    printf("Enter position from where you want to delete: ");
-    scanf(" %d", &pos);
-    while (i < pos - 1)
-    {
-      temp = nextNode;
-      nextNode = nextNode->next;
-      i++;
-    }
-    temp->next = nextNode->next;
-    strcpy(status, "Item Deleted");
-    free(nextNode);
-    return 1;
-  }
-}
-
-void printData(Node **head, Node **temp)
-{
-  if (*head != NULL)
-  {
-    *temp = *head;
-    while (*temp != NULL)
-    {
-      printf("%d \n", (*temp)->data);
-      *temp = (*temp)->next;
-    }
-  }
-}
