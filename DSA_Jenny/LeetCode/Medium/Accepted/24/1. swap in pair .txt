@@ -1,0 +1,6 @@
+1. swap in pair 
+	swap one node with another
+
+have to keep state of three node 
+	After swaping node 1=A with node 2=B
+	nodes become B=1 and A = 2 so now A shoould point in C or C = 3
