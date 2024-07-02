@@ -1,31 +1,18 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <stack>
 using namespace std;
 
-
 // Not completed yet >>>>>>>>>>> 😞
+
 
 class solution
 {
 public:
   int strStr(string haystack, string needle)
   {
-    int ans = -1;
-    const char *h = haystack.c_str(); // First address of
-    const char *n = needle.c_str();
-
-    for (int i = 0; i < needle.size(); i++)
-    {
-      if (needle[i] == *h)
-      {
-        
-      }
-      
-      
-    }
-
-    return ans;
+    
   }
 };
 int main()

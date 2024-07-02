@@ -1,8 +1,8 @@
 #include <iostream>
 using namespace std;
 
-
 // Xor A = 3 XOR A = 3  output = 0 ^ 4 = 4 
+
 int main() {
     char a = 'a';
     char b = 'b';
