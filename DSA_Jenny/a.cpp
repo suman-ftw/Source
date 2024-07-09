@@ -31,11 +31,11 @@ int main() {
     // cout << ordered_map.empty();
     
     
-    // cout << ordered_map["ss"];
-    // std::cout << "\nOrdered Map:" << std::endl;
-    // for (const auto& pair : ordered_map) {
-    //     std::cout << pair.first << ": " << pair.second << std::endl;
-    // }
+    cout << ordered_map["ss"];
+    std::cout << "\nOrdered Map:" << std::endl;
+    for (const auto& pair : ordered_map) {
+        std::cout << pair.first << ": " << pair.second << std::endl;
+    }
   return 0;
 }
 
