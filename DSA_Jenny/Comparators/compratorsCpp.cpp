@@ -16,12 +16,12 @@ public:
   };
 };
 int main() {
-  // Lambda expression //! lambda expression return type must be auto
+  // Lambda expression function //! lambda expression return type must be auto
   auto myLambda = [](int a, int b) { // [] <- capture clause
     return a > b;                    // Ascending order
   };
   vector<int> numbers = {2, 2, 9, 3, 3, 6, 1, 5};
-  sort(begin(numbers), end(numbers), Functor());
+  sort(begin(numbers), end(numbers), functionPointer);
   for (int num : numbers) {
     cout << num << " ";
   }

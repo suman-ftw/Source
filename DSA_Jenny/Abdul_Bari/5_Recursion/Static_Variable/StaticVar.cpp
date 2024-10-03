@@ -19,6 +19,6 @@ int fun2(int n) {
 }
 
 int main() {
-  cout << fun2(7) << endl;
+  cout << fun1(6) << endl;
   return 0;
 }
