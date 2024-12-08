@@ -3,21 +3,18 @@
 using namespace std;
 
 class Solution {
-public:
+ public:
   void solve(int curNum, int n, int &k, int &ans) {
-    if (curNum > n)
-      return;
+    if (curNum > n) return;
     k--;
     if (k == 0) {
       ans = curNum;
       return;
     }
     for (int append = 0; append <= 9; append++) {
-      if (k == 0)
-        break;
-      int newNum = curNum * 10 + append; // 1 * 10 + 0 --- [10...19]
-      if (newNum > n)
-        return;
+      if (k == 0) break;
+      int newNum = curNum * 10 + append;  // 1 * 10 + 0 --- [10...19]
+      if (newNum > n) return;
       solve(newNum, n, k, ans);
     }
 

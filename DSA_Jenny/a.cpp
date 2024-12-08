@@ -24,7 +24,8 @@ typedef struct TreeNode {
   TreeNode *right;
   TreeNode() : val(0), left(nullptr), right(nullptr) {}
   TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-  TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+  TreeNode(int x, TreeNode *left, TreeNode *right)
+      : val(x), left(left), right(right) {}
 } T;
 class Solution {
 public:
@@ -62,7 +63,8 @@ public:
 class Solution2 {
 public:
   int getMapped(int num, vector<int> &mapping) {
-    if (num < 10) return mapping[num];
+    if (num < 10)
+      return mapping[num];
     int mappedNum = 0;
     int placeVal = 1;
     while (num) {

@@ -1,0 +1,9 @@
+Weaker side needs improvement: 
+	Graph concepts and tree
+	DP 
+	Topological sorting
+	BFS
+	Game Theory
+	Rolling Hash
+	Strongly Connected components
+	Backtracking

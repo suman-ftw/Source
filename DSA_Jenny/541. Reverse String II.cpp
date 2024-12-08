@@ -4,7 +4,7 @@
 using namespace std;
 
 class Solution {
-public:
+ public:
   string reverseStr(string s, int k) {
     // reverse k character for every 2 * k
     int n = s.length();
@@ -22,16 +22,15 @@ public:
 };
 
 class MyCalendarTwo {
-private:
+ private:
   vector<pair<int, int>> cal;
   vector<pair<int, int>> intersect;
 
-public:
+ public:
   MyCalendarTwo() {}
   bool book(int start, int end) {
     for (auto &[a, b] : intersect) {
-      if (max(a, start) < min(b, end))
-        return false;
+      if (max(a, start) < min(b, end)) return false;
     }
 
     for (auto &[s, e] : cal) {

@@ -25,9 +25,7 @@ private:
   }
 
 public:
-  Trie() {
-    root = new TrieNode();
-  }
+  Trie() { root = new TrieNode(); }
 
   void insert(const string &word) {
     TrieNode *node = root;
@@ -99,6 +97,7 @@ int main() {
   vector<string> words = {"abc", "ab", "bc", "b"};
   // ["abcd"]
   vector<int> ans = s.sumPrefixScores(words);
-  for(int x: ans) cout << x  << " ";
+  for (int x : ans)
+    cout << x << " ";
   return 0;
 }

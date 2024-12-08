@@ -5,7 +5,7 @@
 using namespace std;
 
 class Solution {
-public:
+ public:
   vector<int> sortArray(vector<int> &nums) {
     // Counting Sort Array
     unordered_map<int, int> freq;
@@ -13,10 +13,8 @@ public:
     int max = INT_MIN;
 
     for (int x : nums) {
-      if (x < min)
-        min = x;
-      if (x > max)
-        max = x;
+      if (x < min) min = x;
+      if (x > max) max = x;
       freq[x]++;
     }
 
