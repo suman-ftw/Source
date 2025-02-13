@@ -2,11 +2,15 @@
 #include <vector>
 using namespace std;
 
+class Trie;
+
 class TrieNode {
-public:
+ private:
+  friend class Trie; // Only, friend can access this class
+
   bool isEndOfWord;
   vector<TrieNode *> children;
-  TrieNode() { // default constructor
+  TrieNode() {  // default constructor
     isEndOfWord = false;
     children = vector<TrieNode *>(26, nullptr);
   }
@@ -15,15 +19,13 @@ public:
 class Trie {
   TrieNode *root;
 
-public:
-  Trie() {
-    root = new TrieNode();
-  }
+ public:
+  Trie() { root = new TrieNode(); }
 
   void insert(string word) {
     TrieNode *crawler = root;
     for (char ch : word) {
-      int i = ch - 'a'; // get the index of current char [a:0, b:1 ....... z:25]
+      int i = ch - 'a';  // get the index of current char [a:0, b:1 ....... z:25]
       if (crawler->children[i] == nullptr) {
         crawler->children[i] = new TrieNode();
       }
@@ -35,22 +37,19 @@ public:
   bool search(string word) {
     TrieNode *crawler = root;
     for (char ch : word) {
-      int i = ch - 'a'; // get the index of current char [a:0, b:1 ....... z:25]
-      if (!crawler->children[i])
-        return false;
+      int i = ch - 'a';  // get the index of current char [a:0, b:1 ....... z:25]
+      if (!crawler->children[i]) return false;
       crawler = crawler->children[i];
     }
-    if (crawler && crawler->isEndOfWord)
-      return true;
+    if (crawler && crawler->isEndOfWord) return true;
     return false;
   }
 
   bool startsWith(string prefix) {
     TrieNode *crawler = root;
     for (char ch : prefix) {
-      int i = ch - 'a'; // get the index of current char [a:0, b:1 ....... z:25]
-      if (!crawler->children[i])
-        return false;
+      int i = ch - 'a';  // get the index of current char [a:0, b:1 ....... z:25]
+      if (!crawler->children[i]) return false;
       crawler = crawler->children[i];
     }
     return true;

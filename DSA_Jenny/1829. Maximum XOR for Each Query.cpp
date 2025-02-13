@@ -25,7 +25,7 @@ class Solution {
           ans[j] = i;
         }
       }
-      xorTotal ^= nums[n - j - 1]; //removing the last element
+      xorTotal ^= nums[n - j - 1];  // removing the last element
       j++;
     }
     return ans;

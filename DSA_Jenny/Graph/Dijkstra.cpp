@@ -3,12 +3,10 @@
 #include <queue>
 #include <vector>
 
-
 using namespace std;
 
 vector<int> dijkstra(int n, vector<vector<int>> &adjMatrix, int source) {
-  vector<int> dist(n,
-                   INT_MAX);  // Distance to all nodes initialized to infinity
+  vector<int> dist(n, INT_MAX);  // Distance to all nodes initialized to infinity
   dist[source] = 0;           // Distance to the source is 0
 
   // Min-heap (priority queue) to store {distance, node}
@@ -26,7 +24,7 @@ vector<int> dijkstra(int n, vector<vector<int>> &adjMatrix, int source) {
     // Relaxation step for all neighbors of u
     for (int v = 0; v < n; ++v) {
       if (adjMatrix[u][v] != INT_MAX) {  // Edge exists
-        int newDist = dist[u] + adjMatrix[u][v];
+        int newDist = dist[u] + adjMatrix[u][v]; //distance of (u)  + cost of (u -> v)
         if (newDist < dist[v]) {  // Found a shorter path to v
           dist[v] = newDist;
           pq.push({newDist, v});
@@ -56,8 +54,7 @@ int main() {
     if (distances[i] == INT_MAX) {
       cout << "Node " << i << " is unreachable from source " << source << endl;
     } else {
-      cout << "Shortest path from " << source << " to " << i
-           << " is: " << distances[i] << endl;
+      cout << "Shortest path from " << source << " to " << i << " is: " << distances[i] << endl;
     }
   }
 
