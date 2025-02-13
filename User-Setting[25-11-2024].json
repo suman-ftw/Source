@@ -3,7 +3,6 @@
   "helium-icon-theme.showWelcomeMessage": false,
   "explorer.openEditors.sortOrder": "alphabetical",
   "search.quickOpen.history.filterSortOrder": "recency",
-  "editor.guides.bracketPairsHorizontal": true,
   "editor.bracketPairColorization.enabled": false,
   "cssPeek.supportTags": false,
   "indentRainbow.colors": [
@@ -68,7 +67,7 @@
       "italic": false
     },
     {
-      "tag": "*",
+      "tag": "`",
       "color": "#03af0e",
       "strikethrough": false,
       "underline": false,
@@ -86,7 +85,7 @@
       "italic": false
     },
     {
-      "tag": "@",
+      "tag": "`",
       "color": "#FFFFFF",
       "strikethrough": false,
       "underline": false,
@@ -117,7 +116,6 @@
   "files.autoSave": "afterDelay",
   "console-ninja.featureSet": "Community",
   "terminal.integrated.env.windows": {},
-  "workbench.colorTheme": "GitHub Dark",
   "tabnine.codeLensEnabled": false,
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -223,9 +221,12 @@
     "print": "cpp",
     "*.exe": "cpp"
   },
+  "clang-format.executable": "C:\\mingw64\\bin\\clang-format.exe",
+  // "clang-format.executable": "C:\\Program Files\\LLVM\\bin\\clang-format.exe",
   "[cpp]": {
     "editor.defaultFormatter": "xaver.clang-format"
   },
+  "clang-format.style": "{ BasedOnStyle: Google, IndentWidth: 2}",
   "cmake.options.statusBarVisibility": "visible",
   "C_Cpp_Runner.cCompilerPath": "gcc",
   "C_Cpp_Runner.cppCompilerPath": "g++",
@@ -289,6 +290,7 @@
     "fizzbuzz",
     "frnds",
     "fstream",
+    "Heapify",
     "Kolkata",
     "Lohia",
     "LVIII",
@@ -299,6 +301,7 @@
     "Nikhil",
     "Saha",
     "Sakhshi",
+    "Subarray",
     "Sumona",
     "typeinfo",
     "VECTREE",
@@ -314,5 +317,46 @@
     "json",
     "jsonp"
   ],
-  "indentRainbow.includedLanguages": ["html"]
+  "indentRainbow.includedLanguages": ["html"],
+  "workbench.startupEditor": "none",
+  "explorer.confirmDelete": false,
+  "terminal.integrated.fontFamily": "Consolas,'Firacode Nerd font mono', monospace",
+  "terminal.integrated.fontSize": 14,
+  "editor.guides.bracketPairsHorizontal": false,
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.stickyScroll.enabled": false,
+  "editor.lineNumbers": "relative",
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "editor.tabSize": 2,
+  "editor.linkedEditing": true,
+  // "C_Cpp.default.compilerPath": "C:\\Program Files\\LLVM\\bin\\clang++.exe"
+  "cSpell.ignorePaths": [
+    "**/*.md", // Ignores markdown files
+    "**/*.json", // Ignores JSON files
+    "**/*.lua" // Ignores JSON files
+  ],
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "[c]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "glassit.alpha": 255,
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "vscode_custom_css.imports": [
+    "file:///c:/Users/rick1/.vscode/extensions/brandonkirbyson.vscode-animations-2.0.7/dist/updateHandler.js",
+    "file:///c:/Users/rick1/.vscode/extensions/kiritocode1.blank-animations-2.0.7/dist/updateHandler.js"
+  ],
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "workbench.colorTheme": "GitHub Dark Dimmed",
+  "diffEditor.ignoreTrimWhitespace": false
 }
