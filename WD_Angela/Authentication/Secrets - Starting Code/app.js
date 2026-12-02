@@ -4,7 +4,7 @@ import pg from 'pg'
 
 const db = new pg.Client({
     user: 'postgres',
-    password: 'YOUR_DB_PASSWORD',
+    password: process.env.DB_PASSWORD || 'YOUR_DB_PASSWORD',
     database: 'authentication',
     host: 'localhost',
     port: 5432,
@@ -13,7 +13,7 @@ db.connect();
 
 let newUser = {
     username: "user@example.com",
-    password: "YOUR_DB_PASSWORD"                                            //string value because varchar 
+    password: "YOUR_PASSWORD"                                            //string value because varchar 
 }
 
 const port = 3000;

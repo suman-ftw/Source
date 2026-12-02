@@ -11,7 +11,7 @@ app.use(express.static("public"));
 const db = new pg.Client({
     user: "postgres",
     database: "World",
-    password: "YOUR_DB_PASSWORD",
+    password: process.env.DB_PASSWORD || "YOUR_DB_PASSWORD",
     host: "localhost",
     port: 5432,
 });

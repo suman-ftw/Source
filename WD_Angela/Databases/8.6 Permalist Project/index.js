@@ -7,7 +7,7 @@ const app = express();
 const port = 3000;
 const db = new pg.Client({
   user: "postgres",
-  password: "YOUR_DB_PASSWORD",
+  password: process.env.DB_PASSWORD || "YOUR_DB_PASSWORD",
   host: "localhost",
   database: "permalist",
   port: 5432,

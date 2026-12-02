@@ -13,7 +13,7 @@ const db = new pg.Client({
   database: "World",
   host: "localhost",
   port: 5432,
-  password: "YOUR_DB_PASSWORD",
+  password: process.env.DB_PASSWORD || "YOUR_DB_PASSWORD",
 });
 db.connect();
 

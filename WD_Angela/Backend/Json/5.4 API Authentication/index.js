@@ -6,10 +6,10 @@ const port = 3000;
 const API_URL = "https://secrets-api.appbrewery.com";
 
 //TODO 1: Fill in your values for the 3 types of auth.
-const yourUsername = "YOUR_USERNAME";
-const yourPassword = "YOUR_PASSWORD";
-const yourAPIKey = "YOUR_API_KEY";
-const yourBearerToken = "YOUR_BEARER_TOKEN";
+const yourUsername = process.env.APPBREWERY_USERNAME || "YOUR_USERNAME";
+const yourPassword = process.env.APPBREWERY_PASSWORD || "YOUR_PASSWORD";
+const yourAPIKey = process.env.APPBREWERY_API_KEY || "YOUR_API_KEY";
+const yourBearerToken = process.env.APPBREWERY_BEARER_TOKEN || "YOUR_BEARER_TOKEN";
 
 app.get("/", (req, res) => {
   res.render("index.ejs", { content: "API Response." });

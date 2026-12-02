@@ -4,7 +4,7 @@ import pg from 'pg'
 
 const db = new pg.Client({
     user: 'postgres', 
-    password: 'YOUR_DB_PASSWORD', 
+    password: process.env.DB_PASSWORD || 'YOUR_DB_PASSWORD', 
     database: '', 
     host: 'localhost', 
     port: 5432, 

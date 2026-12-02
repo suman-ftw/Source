@@ -7,7 +7,7 @@ const port = 3000;
 const API_URL = "https://secrets-api.appbrewery.com";
 
 //Add your own bearer token from the previous lesson.
-const yourBearerToken = "YOUR_BEARER_TOKEN";
+const yourBearerToken = process.env.APPBREWERY_BEARER_TOKEN || "YOUR_BEARER_TOKEN";
 const config = {
   headers: { Authorization: `Bearer ${yourBearerToken}` },
 };

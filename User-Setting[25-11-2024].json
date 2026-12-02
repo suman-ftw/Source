@@ -109,7 +109,6 @@
   "indentRainbow.ignoreErrorLanguages": ["markdown"],
   "tabnine.experimentalAutoImports": true,
   "terminal.integrated.env.linux": {},
-  "sherlock.userId": "7667ed15-767e-426c-bbac-af58fa70b307",
   "workbench.iconTheme": "material-icon-theme",
   "window.titleBarStyle": "custom",
   "bracket-pair-colorizer-2.depreciation-notice": false,
@@ -285,24 +284,16 @@
   "editor.minimap.enabled": false,
   "cSpell.userWords": [
     "ASUS",
-    "Chakraborty",
     "DCLL",
     "fizzbuzz",
     "frnds",
     "fstream",
     "Heapify",
-    "Kolkata",
-    "Lohia",
     "LVIII",
     "MCMXCIV",
-    "Mittal",
     "Mulsanne",
     "Neetcode",
-    "Nikhil",
-    "Saha",
-    "Sakhshi",
     "Subarray",
-    "Sumona",
     "typeinfo",
     "VECTREE",
     "WIPRO",
@@ -348,8 +339,8 @@
     "editor.defaultFormatter": "vscode.html-language-features"
   },
   "vscode_custom_css.imports": [
-    "file:///c:/Users/rick1/.vscode/extensions/brandonkirbyson.vscode-animations-2.0.7/dist/updateHandler.js",
-    "file:///c:/Users/rick1/.vscode/extensions/kiritocode1.blank-animations-2.0.7/dist/updateHandler.js"
+    "file:///c:/Users/USERNAME/.vscode/extensions/brandonkirbyson.vscode-animations-2.0.7/dist/updateHandler.js",
+    "file:///c:/Users/USERNAME/.vscode/extensions/kiritocode1.blank-animations-2.0.7/dist/updateHandler.js"
   ],
   "[javascript]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
