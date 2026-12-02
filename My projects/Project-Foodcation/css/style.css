@@ -1,0 +1,189 @@
+/* Css reset */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* background-color: black; */
+    font-family: 'Josefin Sans', sans-serif;
+    /* font-family: 'PT Sans', sans-serif; */
+}
+
+/* css variables */
+:root {
+    --primarycolor: red;
+    --primaryshadow: 0px 2px 25px rgb(0, 0, 0);
+    --secondaryshadow: 0px 0px 7px rgb(255, 255, 255);
+
+}
+
+/* navigation bar */
+#navbar {
+    display: flex;
+    align-items: center;
+}
+
+/* Navigation bar : logo "div" */
+#logo {
+    margin: 2px 10px;
+}
+
+/* Navigation bar : logo div then > "image" */
+#logo img {
+
+    margin: 3px 26px;
+    height: 50px;
+    width: 73px;
+    ;
+    /* background-color: var(--primarycolor); */
+}
+
+/* Navigation bar list items styling */
+
+#navbar ul {
+    display: flex;
+}
+
+/* Navbar baground color*/
+#navbar::before {
+    /* No spaces are allowed */
+    content: "";
+    /*content blank*/
+    position: absolute;
+    background-color: rgb(46, 6, 3);
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    opacity: 30%;
+
+}
+
+#navbar {
+    position: relative;
+}
+
+#navbar ul li {
+    list-style: none;
+    font-size: 1.3rem;
+}
+
+/* anchor tag inside list items of navbar */
+#navbar ul li a {
+    padding: 4px 10px;
+    margin: 0 15px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+    text-shadow: var(--primaryshadow);
+    /* transition: all .7s ease-in-out; */
+    /* background-color: red;
+    border: 2px solid black; */
+}
+
+#navbar ul li a:hover {
+    color: rgb(0, 0, 0);
+    background-color: #fff;
+
+}
+
+/* Home section */
+#home {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 210px;
+    height: 400px;
+    justify-content: center;
+    /* Center from left-right */
+    align-items: center;
+    /* Center from top-bottom */
+
+
+}
+
+#home::before {
+    content: "";                
+    /* content blank */
+    position: absolute;
+    background: url(../img/bg1.jpg) no-repeat center center/cover;
+    height: 52%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: -2;
+    opacity: 90%;
+}
+
+/* utility classes */
+.h-primary {
+    font-size: 2.5rem;
+    padding: 15px;
+}
+
+.h-secondary {
+    font-size: 1.5rem;
+}
+
+#home h1 {
+    color: white;
+    text-align: center;
+    text-shadow: var(--primaryshadow);
+}
+
+#home p {
+    color: white;
+    text-align: center;
+    text-shadow: var(--primaryshadow);
+}
+
+/* button styling */
+.btn {
+    padding: 7px 35px;
+    margin: 20px;
+    color: white;
+    background-color: rgb(32, 1, 1);
+    border: 1px solid white;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    text-shadow: var(--secondaryshadow);
+    cursor: pointer;
+}
+
+.btn:hover {
+    color: rgb(255, 255, 255);
+    background-color: rgb(139, 36, 36);
+    transform: scale(1.1);
+    
+}
+
+/* definition for center class */
+.text-center {
+    text-align: center;
+}
+
+/* services section */
+.services-container {
+    color: rgb(5, 0, 0);
+    margin-top: 6vh;
+}
+
+#services {
+    display: flex;
+    margin: 20px;
+}
+
+#services .box {
+    border: 2px solid rgb(236, 0, 0);
+    padding: 30px;
+    margin: 10px 20px;
+    background-color: rgb(211, 206, 196);
+    border-radius: 10px;
+
+}
+#services .box img{
+    height: 100px;
+    display: block;
+    margin: 20px auto;
+}

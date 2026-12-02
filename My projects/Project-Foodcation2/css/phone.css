@@ -1,0 +1,78 @@
+/* Navigation section */
+#navbar{
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+#navbar ul li a {
+    padding: 0px 2px;
+    font-size: 10px;
+}
+/* Home section */
+#home{
+    padding: 10px 0;
+    padding-bottom: 0;
+    height: 450px;
+}
+#home::before{
+    height: 440px;
+}
+#home p {
+    font-size: .8rem;
+}
+.btn {
+    font-size: .6rem;
+    border: 1px solid white;
+}
+/* Services section */
+
+#services .box{
+    /* background-color: red; */
+    margin: 20px 10px;
+}
+#services .box img{
+    height: 80px;
+}
+#services .box p {
+    font-size: .7rem;
+}
+#services-container h1{
+    font-size: 20px;
+}
+
+/* Client section */
+#client-section{
+    height: 400px;
+}
+
+.client-item {
+    padding: 7px;
+    margin: 0px 7px;
+    border-radius: 5px;
+}
+.client-item img {
+    height: 16px;
+}
+
+/* contact us section*/
+#contact-box input, textarea{
+    padding: 6px;
+    font-size: 0.5rem;
+}
+#contact label {
+    font-size: 1rem;
+}
+::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+    font-size: 7px;
+}
+
+
+/* Footer */
+
+/* Utility Classes */
+.h-primary{
+    font-size: 2rem;
+
+}
+.h-secondary{
+    font-size: 1rem;
+}

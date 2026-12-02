@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Landing page</title>
+    <script src="https://kit.fontawesome.com/23d048e24f.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="showcase">
+        <header>
+            <h2 class="logo">Travel</h2>
+            <div class="tt"></div>
+        </header>
+
+        <video src="video.mp4" loop muted autoplay></video>
+
+        <div class="overlay"></div>
+
+        <div class="text">
+            <h2>Never Stop</h2>
+            <h3>Exploring The World</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint fugiat quod sunt. Porro quasi eius, perferendis maxime quod aspernatur eaque?</p>
+            <a href="#">Explore</a>
+        </div>
+
+        <ul class="social">
+            <li><a href="#"><img src="facebook.png" alt="fac"></a></li>
+            <li><a href="#"><img src="twitter.png" alt="twi"></a></li>
+            <li><a href="#"><img src="instagram.png" alt="ins"></a></li>
+        </ul>
+    </section>
+    <div class="menu">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Destination</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+    <script>
+        const menuTooggle = document.querySelector('.tt')
+        const showcase = document.querySelector('.showcase')
+
+        menuTooggle.addEventListener('click', () => {
+            menuTooggle.classList.toggle('active')
+            showcase.classList.toggle('active')
+        })
+    </script>
+</body>
+</html>
